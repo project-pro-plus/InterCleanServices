@@ -78,7 +78,7 @@ export function ServiceDetails({ service, defaultOpen = false }: { service: Serv
 
         <div className="mt-10 flex flex-col gap-3 sm:flex-row">
           <Link href={quoteHref(service.slug)} className="btn-primary">
-            Get a quote for {service.name} <Icon name="arrow-right" />
+            Inquiry for {service.name} <Icon name="arrow-right" />
           </Link>
           <a href={whatsappHref(service.name)} target="_blank" rel="noopener noreferrer" className="btn-outline">
             <WhatsAppIcon className="size-5" /> Ask on WhatsApp
