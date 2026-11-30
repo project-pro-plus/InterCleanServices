@@ -51,9 +51,11 @@ export function ServiceDetails({ service, defaultOpen = false }: { service: Serv
           <ol className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {service.process.map((step, i) => (
               <li key={step.title} className="rounded-2xl bg-light p-5">
-                <span className="inline-flex size-9 items-center justify-center rounded-full bg-navy font-heading font-bold text-white">{i + 1}</span>
-                <h4 className="mt-3 text-lg">{step.title}</h4>
-                <p className="mt-1 text-sm leading-relaxed text-muted">{step.text}</p>
+                <div className="flex items-center gap-3">
+                  <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-navy font-heading font-bold text-white">{i + 1}</span>
+                  <h4 className="text-lg leading-snug">{step.title}</h4>
+                </div>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{step.text}</p>
               </li>
             ))}
           </ol>
