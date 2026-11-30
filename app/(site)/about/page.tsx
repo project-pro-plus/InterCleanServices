@@ -43,7 +43,7 @@ export default function AboutPage() {
           <div>
             <p className="eyebrow">Our story</p>
             <h2 className="text-3xl sm:text-4xl">{story.heading}</h2>
-            <div className="mt-6 space-y-4 text-lg leading-relaxed">
+            <div className="mt-6 space-y-4 text-justify text-lg leading-relaxed hyphens-auto">
               {story.paragraphs.map((p) => (
                 <p key={p.slice(0, 24)}>{p}</p>
               ))}
@@ -62,10 +62,13 @@ export default function AboutPage() {
 
       {/* Stats - SAMPLE - VERIFY (see content/about.ts) */}
       <section className="bg-navy py-14 text-white" aria-label="Company in numbers">
-        <dl className="container-site grid grid-cols-2 gap-8 text-center lg:grid-cols-4">
+        <dl className="container-site grid grid-cols-2 gap-8 text-center max-[359px]:gap-x-4 lg:grid-cols-4">
           {stats.map((s) => (
-            <div key={s.label} className="flex flex-col-reverse">
-              <dt className="mt-2 text-[#DCE7EF]">{s.label}</dt>
+            <div key={s.value} className="flex flex-col-reverse">
+              <dt className="mt-2 text-[#DCE7EF] max-[359px]:text-sm">
+                {s.label[0]}
+                <br className="sm:hidden" /> {s.label[1]}
+              </dt>
               <dd className="font-heading text-4xl font-bold text-aqua-300 sm:text-5xl">{s.value}</dd>
             </div>
           ))}

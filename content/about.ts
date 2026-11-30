@@ -36,11 +36,13 @@ export const values = [
 ];
 
 // "40+ years" is confirmed by the client; the other numbers are SAMPLE - VERIFY
-export const stats = [
-  { value: "40+", label: "Years in operation" },
-  { value: "60+", label: "Trained cleaning staff" }, // SAMPLE - VERIFY
-  { value: "500+", label: "Homes and businesses served" }, // SAMPLE - VERIFY
-  { value: "25", label: "Districts covered island-wide" }, // SAMPLE - VERIFY (Sri Lanka has 25 districts; confirm full coverage)
+// Each label is [line 1, line 2]: on mobile it always shows on exactly these two
+// lines (so the numbers line up); on wider screens it reads as one sentence.
+export const stats: { value: string; label: [string, string] }[] = [
+  { value: "40+", label: ["Years", "in operation"] },
+  { value: "60+", label: ["Trained", "cleaning staff"] }, // SAMPLE - VERIFY
+  { value: "500+", label: ["Homes and", "businesses served"] }, // SAMPLE - VERIFY
+  { value: "25", label: ["Districts covered", "island-wide"] }, // SAMPLE - VERIFY (Sri Lanka has 25 districts; confirm full coverage)
 ];
 
 export const experience = [

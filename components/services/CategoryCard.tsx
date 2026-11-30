@@ -8,7 +8,7 @@ import { Icon } from "@/components/ui/Icon";
 export function CategoryCard({ category, headingLevel = "h3" }: { category: ServiceCategory; headingLevel?: "h2" | "h3" }) {
   const Heading = headingLevel;
   return (
-    <article className="card group reveal flex h-full flex-col overflow-hidden transition-shadow hover:shadow-lift">
+    <article className="card group reveal relative flex h-full cursor-pointer flex-col overflow-hidden transition-shadow hover:shadow-lift">
       <div className="relative aspect-[3/2] overflow-hidden bg-light">
         <Image
           src={imageUrl(category.image)}
@@ -27,7 +27,11 @@ export function CategoryCard({ category, headingLevel = "h3" }: { category: Serv
             <Icon name={category.icon} className="size-6" />
           </span>
           <Heading className="text-xl">
-            <Link href={serviceHref(category.slug)} className="hover:text-aqua-700">
+            {/* Stretched link: its ::after covers the whole card, so a click anywhere opens the category. */}
+            <Link
+              href={serviceHref(category.slug)}
+              className="group-hover:text-aqua-700 after:absolute after:inset-0 after:rounded-2xl after:content-[''] focus-visible:outline-none focus-visible:after:[outline:3px_solid_var(--color-aqua-700)] focus-visible:after:[outline-offset:-3px]"
+            >
               {category.name}
             </Link>
           </Heading>
@@ -36,15 +40,16 @@ export function CategoryCard({ category, headingLevel = "h3" }: { category: Serv
         <ul className="mt-4 flex flex-wrap gap-2">
           {category.services.map((s) => (
             <li key={s.slug}>
-              <Link href={serviceHref(category.slug, s.slug)} className="inline-block rounded-full border border-line px-3 py-1 text-sm text-navy hover:border-navy">
+              <Link href={serviceHref(category.slug, s.slug)} className="relative z-10 inline-block rounded-full border border-line px-3 py-1 text-sm text-navy hover:border-navy">
                 {s.name}
               </Link>
             </li>
           ))}
         </ul>
-        <Link href={serviceHref(category.slug)} className="link mt-5 inline-flex items-center gap-1 self-start text-sm">
-          See More<span className="sr-only"> about {category.name} cleaning</span> <Icon name="arrow-right" className="size-4" />
-        </Link>
+        {/* Visual cue only - the whole card is already a link via the heading. */}
+        <span aria-hidden="true" className="link mt-5 inline-flex items-center gap-1 self-start text-sm group-hover:text-navy">
+          See More <Icon name="arrow-right" className="size-4" />
+        </span>
       </div>
     </article>
   );
