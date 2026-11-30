@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
 import { savePostAction } from "@/app/icsadm/actions";
 import type { FormState, PostField } from "@/shared/validation/admin";
 import { slugify } from "@/shared/slug";
@@ -47,6 +47,21 @@ export function PostEditor({ base, post, categories, images, saved }: Props) {
   const [publishedAt, setPublishedAt] = useState(post.publishedAt);
   const [category, setCategory] = useState(post.category);
   const errors = state.fieldErrors ?? {};
+
+  // The settings card scrolls away with the page; once its Save button has gone
+  // off the top of the screen, a copy of the button sticks to the top instead.
+  const saveRef = useRef<HTMLDivElement>(null);
+  const [showStickySave, setShowStickySave] = useState(false);
+  useEffect(() => {
+    const el = saveRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([entry]) => {
+      setShowStickySave(!entry.isIntersecting && entry.boundingClientRect.top < 0);
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  const saveLabel = pending ? "Saving..." : post.id ? "Save changes" : "Create post";
 
   const err = (f: PostField) =>
     errors[f] ? (
@@ -152,67 +167,80 @@ export function PostEditor({ base, post, categories, images, saved }: Props) {
         </div>
       </div>
 
-      <aside className="space-y-6">
-        <div className="card space-y-5 p-6 lg:sticky lg:top-6">
-          <div>
-            <label htmlFor="pe-status" className="field-label">Status</label>
-            <select id="pe-status" name="status" value={status} onChange={(e) => setStatus(e.target.value as EditorPost["status"])} className="field" {...aria("status")}>
-              <option value="draft">Draft (hidden)</option>
-              <option value="published">Published (visible)</option>
-            </select>
-            {err("status")}
-          </div>
-          <div>
-            <label htmlFor="pe-publishedAt" className="field-label">Publish date (Sri Lanka time)</label>
-            <input id="pe-publishedAt" name="publishedAt" type="datetime-local" required value={publishedAt} onChange={(e) => setPublishedAt(e.target.value)} className="field" {...aria("publishedAt")} />
-            <p className="mt-1 text-xs text-muted">A future date schedules the post.</p>
-            {err("publishedAt")}
-          </div>
-          <div>
-            <label htmlFor="pe-category" className="field-label">Category</label>
-            <select id="pe-category" name="category" value={category} onChange={(e) => setCategory(e.target.value)} className="field" {...aria("category")}>
-              {categories.map((c) => (
-                <option key={c} value={c}>{c}</option>
-              ))}
-            </select>
-            {err("category")}
-          </div>
-          <div className="flex flex-col gap-3">
-            <button type="submit" className="btn-primary w-full" disabled={pending}>
-              {pending ? "Saving..." : post.id ? "Save changes" : "Create post"}
-            </button>
-            {post.id ? (
-              <Link href={`${base}/posts/${post.id}/preview`} target="_blank" className="btn-outline w-full">
-                <Icon name="eye" /> Preview saved version
-              </Link>
-            ) : (
-              <p className="text-center text-xs text-muted">Save the post (as a draft) to preview it.</p>
-            )}
-            <Link href={base} className="text-center text-sm font-semibold text-navy hover:underline">
-              Back to all posts
-            </Link>
-          </div>
+      <aside>
+        {/* Zero-height sticky holder, so the bar appearing never shifts the cards below. */}
+        <div className="sticky top-4 z-30 h-0">
+          {showStickySave && (
+            <div className="card flex items-center gap-3 p-3 shadow-lift">
+              <button type="submit" className="btn-primary flex-1" disabled={pending}>
+                {saveLabel}
+              </button>
+            </div>
+          )}
         </div>
 
-        <fieldset className="card p-6">
-          <legend className="sr-only">Featured image</legend>
-          <p className="field-label" aria-hidden="true">Featured image</p>
-          <p className="mb-3 text-xs text-muted">
-            Images come from <code>public/images/blog</code>. To add one, place it in that folder and redeploy.
-          </p>
-          <div className="grid max-h-[420px] grid-cols-2 gap-3 overflow-y-auto pr-1">
-            {images.map((img) => (
-              <label key={img.src} className={`cursor-pointer overflow-hidden rounded-xl border-2 ${image === img.src ? "border-navy ring-2 ring-aqua" : "border-line"}`}>
-                <input type="radio" name="featuredImage" value={img.src} checked={image === img.src} onChange={() => setImage(img.src)} className="sr-only" />
-                <span className="relative block aspect-[16/9] bg-light">
-                  <Image src={img.src} alt="" fill sizes="160px" className="object-cover" />
-                </span>
-                <span className="block truncate px-2 py-1 text-xs font-medium">{img.label}</span>
-              </label>
-            ))}
+        <div className="space-y-6">
+          <div className="card space-y-5 p-6">
+            <div>
+              <label htmlFor="pe-status" className="field-label">Status</label>
+              <select id="pe-status" name="status" value={status} onChange={(e) => setStatus(e.target.value as EditorPost["status"])} className="field" {...aria("status")}>
+                <option value="draft">Draft (hidden)</option>
+                <option value="published">Published (visible)</option>
+              </select>
+              {err("status")}
+            </div>
+            <div>
+              <label htmlFor="pe-publishedAt" className="field-label">Publish date (Sri Lanka time)</label>
+              <input id="pe-publishedAt" name="publishedAt" type="datetime-local" required value={publishedAt} onChange={(e) => setPublishedAt(e.target.value)} className="field" {...aria("publishedAt")} />
+              <p className="mt-1 text-xs text-muted">A future date schedules the post.</p>
+              {err("publishedAt")}
+            </div>
+            <div>
+              <label htmlFor="pe-category" className="field-label">Category</label>
+              <select id="pe-category" name="category" value={category} onChange={(e) => setCategory(e.target.value)} className="field" {...aria("category")}>
+                {categories.map((c) => (
+                  <option key={c} value={c}>{c}</option>
+                ))}
+              </select>
+              {err("category")}
+            </div>
+            <div ref={saveRef} className="flex flex-col gap-3">
+              <button type="submit" className="btn-primary w-full" disabled={pending}>
+                {saveLabel}
+              </button>
+              {post.id ? (
+                <Link href={`${base}/posts/${post.id}/preview`} target="_blank" className="btn-outline w-full">
+                  <Icon name="eye" /> Preview saved version
+                </Link>
+              ) : (
+                <p className="text-center text-xs text-muted">Save the post (as a draft) to preview it.</p>
+              )}
+              <Link href={base} className="text-center text-sm font-semibold text-navy hover:underline">
+                Back to all posts
+              </Link>
+            </div>
           </div>
-          {err("featuredImage")}
-        </fieldset>
+
+          <fieldset className="card p-6">
+            <legend className="sr-only">Featured image</legend>
+            <p className="field-label" aria-hidden="true">Featured image</p>
+            <p className="mb-3 text-xs text-muted">
+              Images come from <code>public/images/blog</code>. To add one, place it in that folder and redeploy.
+            </p>
+            <div className="grid max-h-[420px] grid-cols-2 gap-3 overflow-y-auto pr-1">
+              {images.map((img) => (
+                <label key={img.src} className={`cursor-pointer overflow-hidden rounded-xl border-2 ${image === img.src ? "border-navy ring-2 ring-aqua" : "border-line"}`}>
+                  <input type="radio" name="featuredImage" value={img.src} checked={image === img.src} onChange={() => setImage(img.src)} className="sr-only" />
+                  <span className="relative block aspect-[16/9] bg-light">
+                    <Image src={img.src} alt="" fill sizes="160px" className="object-cover" />
+                  </span>
+                  <span className="block truncate px-2 py-1 text-xs font-medium">{img.label}</span>
+                </label>
+              ))}
+            </div>
+            {err("featuredImage")}
+          </fieldset>
+        </div>
       </aside>
     </form>
   );
