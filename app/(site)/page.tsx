@@ -1,0 +1,258 @@
+import type { Metadata } from "next";
+import { getImageProps } from "next/image";
+import Link from "next/link";
+import { hero, whyChooseUs } from "@/content/home";
+import { serviceCategories } from "@/content/services";
+import { galleryItems } from "@/content/gallery";
+import { site } from "@/content/site";
+import { getLatestPosts } from "@/lib/posts";
+import { imageUrl } from "@/shared/images";
+import { Icon } from "@/components/ui/Icon";
+import { CtaBand } from "@/components/ui/CtaBand";
+import { CategoryCard } from "@/components/services/CategoryCard";
+import { PostCard } from "@/components/blog/PostCard";
+import { BeforeAfterSlider } from "@/components/gallery/BeforeAfterSlider";
+import { IndustriesGrid } from "@/components/home/IndustriesGrid";
+
+// Rendered on each request: blog posts come from MongoDB and must show as
+// soon as they are published.
+export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: {
+    absolute: `${site.name} | Office, Sofa, Carpet & Deep Cleaning in Sri Lanka`,
+  },
+  alternates: { canonical: "/" },
+};
+
+// Art-directed hero: portrait photo for phones/portrait tablets, landscape photo for wider screens.
+const heroImageBase = { alt: "", sizes: "100vw", quality: 75 } as const;
+const heroDesktop = getImageProps({
+  ...heroImageBase,
+  src: imageUrl(hero.image),
+  width: 1672,
+  height: 941,
+}).props;
+const heroMobile = getImageProps({
+  ...heroImageBase,
+  src: imageUrl(hero.mobileImage),
+  width: 941,
+  height: 1672,
+  fetchPriority: "high",
+  loading: "eager",
+}).props;
+
+export default async function HomePage() {
+  const posts = await getLatestPosts(3);
+  const preview = galleryItems.slice(0, 2);
+
+  return (
+    <>
+      {/* Hero */}
+      {/* Fills the first screen (minus the header) on every device; text and spacing
+          scale with the screen height so the buttons are always visible. */}
+      <section className="relative isolate flex min-h-[calc(100svh-4.5rem)] flex-col justify-center overflow-hidden bg-navy portrait:justify-start lg:min-h-[calc(100svh-7.5rem)]">
+        <picture>
+          <source
+            media="(orientation: landscape)"
+            srcSet={heroDesktop.srcSet}
+            sizes={heroDesktop.sizes}
+          />
+          <img
+            {...heroMobile}
+            alt={hero.imageAlt}
+            className="absolute inset-0 -z-10 size-full object-cover object-[50%_75%] landscape:object-center"
+          />
+        </picture>
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-gradient-to-b from-navy-900/90 via-navy-900/70 to-navy-900/30 landscape:bg-gradient-to-r landscape:from-navy-900/90 landscape:via-navy/70 landscape:to-navy/10"
+        />
+        <div className="hero-pad container-site">
+          <div className="max-w-2xl xl:max-w-3xl">
+            <p className="hero-tag inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-sm font-semibold text-aqua-300 ring-1 ring-white/20">
+              {site.tagline}
+            </p>
+            <h1 className="hero-title text-white">{hero.title}</h1>
+            <p className="hero-lead text-[#E1ECF3]">{hero.description}</p>
+            <div className="hero-actions flex flex-wrap gap-3">
+              <Link href="/contact" className="btn-primary grow sm:grow-0">
+                Contact Us <Icon name="arrow-right" />
+              </Link>
+              <Link
+                href="/services"
+                className="btn-outline-light grow sm:grow-0"
+              >
+                Our Services
+              </Link>
+            </div>
+            <ul className="hero-points flex flex-col gap-2 text-sm sm:flex-row sm:flex-wrap sm:gap-x-6 text-[#E1ECF3]">
+              {[
+                "Trained, uniformed teams",
+                "Island-wide service",
+                "Reply within 2 hours",
+              ].map((t) => (
+                <li key={t} className="flex items-center gap-2">
+                  <Icon
+                    name="check-circle"
+                    className="size-5 shrink-0 text-aqua"
+                  />{" "}
+                  {t}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* Service categories */}
+      <section className="section" aria-labelledby="services-heading">
+        <div className="container-site">
+          <div className="mb-12 flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
+            <div className="max-w-2xl">
+              <p className="eyebrow">What we do</p>
+              <h2
+                id="services-heading"
+                className="text-3xl leading-tight sm:text-4xl"
+              >
+                Cleaning services for businesses and homes
+              </h2>
+              <p className="mt-4 text-lg text-muted">
+                Five specialist service areas, each delivered by trained
+                technicians with professional equipment.
+              </p>
+            </div>
+            <Link href="/services" className="btn-outline shrink-0">
+              View all services
+            </Link>
+          </div>
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {serviceCategories.map((c) => (
+              <CategoryCard key={c.slug} category={c} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Why choose us */}
+      <section className="section bg-light" aria-labelledby="why-heading">
+        <div className="container-site">
+          <div className="mx-auto mb-12 max-w-2xl text-center">
+            <p className="eyebrow">Why choose us</p>
+            <h2 id="why-heading" className="text-3xl leading-tight sm:text-4xl">
+              A cleaning partner you can rely on
+            </h2>
+          </div>
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {whyChooseUs.map((item) => (
+              <div key={item.title} className="card reveal p-7">
+                <div className="flex items-center gap-4">
+                  <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-xl bg-navy text-aqua-300">
+                    <Icon name={item.icon} className="size-6" />
+                  </span>
+                  <h3 className="text-xl">{item.title}</h3>
+                </div>
+                <p className="mt-4 text-muted">{item.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Industries */}
+      <section className="section" aria-labelledby="industries-heading">
+        <div className="container-site">
+          <div className="mx-auto mb-12 max-w-2xl text-center">
+            <p className="eyebrow">Industries we serve</p>
+            <h2
+              id="industries-heading"
+              className="text-3xl leading-tight sm:text-4xl"
+            >
+              Trusted by organisations and households
+            </h2>
+            <p className="mt-4 text-lg text-muted">
+              Cleaning programmes designed around the hygiene standards and
+              schedules of each sector.
+            </p>
+          </div>
+          <IndustriesGrid />
+        </div>
+      </section>
+
+      {/* Before / after preview */}
+      <section
+        className="section bg-navy text-white"
+        aria-labelledby="results-heading"
+      >
+        <div className="container-site">
+          <div className="mb-12 flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
+            <div className="max-w-2xl">
+              <p className="mb-3 text-sm font-semibold tracking-[0.14em] text-aqua-300 uppercase">
+                Real results
+              </p>
+              <h2
+                id="results-heading"
+                className="text-3xl leading-tight text-white sm:text-4xl"
+              >
+                See the difference
+              </h2>
+              <p className="mt-4 text-lg text-[#DCE7EF]">
+                Drag the slider to compare before and after a professional
+                clean.
+              </p>
+            </div>
+            <Link href="/gallery" className="btn-outline-light shrink-0">
+              View full gallery
+            </Link>
+          </div>
+          <div className="grid gap-8 md:grid-cols-2">
+            {preview.map((item) => (
+              <figure key={item.id}>
+                <BeforeAfterSlider
+                  {...item}
+                  sizes="(min-width: 768px) 50vw, 100vw"
+                />
+                <figcaption className="mt-3 font-heading font-semibold text-white">
+                  {item.title}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Latest posts */}
+      <section className="section" aria-labelledby="blog-heading">
+        <div className="container-site">
+          <div className="mb-12 flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
+            <div className="max-w-2xl">
+              <p className="eyebrow">Cleaning tips and news</p>
+              <h2
+                id="blog-heading"
+                className="text-3xl leading-tight sm:text-4xl"
+              >
+                From our blog
+              </h2>
+            </div>
+            <Link href="/blog" className="btn-outline shrink-0">
+              All articles
+            </Link>
+          </div>
+          {posts.length > 0 ? (
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {posts.map((p) => (
+                <PostCard key={p.id} post={p} />
+              ))}
+            </div>
+          ) : (
+            <p className="rounded-2xl bg-light p-8 text-center text-muted">
+              New articles are coming soon.
+            </p>
+          )}
+        </div>
+      </section>
+
+      <CtaBand />
+    </>
+  );
+}

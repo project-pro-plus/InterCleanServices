@@ -1,0 +1,220 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   Inter Clean Services design tokens
+   Brand colours from the brief + accessible shades for text use.
+   - navy  #0B3C5D  primary (white text on navy: 11.6:1)
+   - aqua  #1FB6C1  secondary accent; use DARK text on aqua (black: 9.1:1)
+   - aqua-700 #0B6E76  aqua shade for text/links on white (6.0:1)
+   - green #4CAF50  button colour; use BLACK text on green (7.6:1)
+--------------------------------------------------------------------------- */
+@theme {
+  --color-navy: #0b3c5d;
+  --color-navy-900: #072a42;
+  --color-navy-800: #0a3452;
+  --color-navy-600: #145c86;
+  --color-aqua: #1fb6c1;
+  --color-aqua-300: #8ee3e9;
+  --color-aqua-100: #e3f7f9;
+  --color-aqua-700: #0b6e76;
+  --color-green: #4caf50;
+  --color-green-600: #3e9b42;
+  --color-white: #ffffff;
+  --color-light: #f4f7fa;
+  --color-ink: #000000;
+  --color-body: #1d2b36;
+  --color-muted: #4a5b69;
+  --color-line: #dde5ec;
+
+  --font-heading: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-card: 0 1px 2px rgb(11 60 93 / 0.06), 0 8px 24px -8px rgb(11 60 93 / 0.14);
+  --shadow-lift: 0 2px 4px rgb(11 60 93 / 0.08), 0 18px 40px -12px rgb(11 60 93 / 0.25);
+
+  --animate-fade-up: fade-up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* Custom utilities (usable with @apply and in class names) */
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-semibold transition-[background-color,box-shadow,transform,color] duration-200 focus-visible:outline-offset-4 disabled:cursor-not-allowed disabled:opacity-60;
+}
+@utility link {
+  @apply font-semibold text-aqua-700 underline decoration-2 underline-offset-4 hover:text-navy;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-white font-sans text-body antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading font-bold text-navy;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-aqua-700);
+    outline-offset: 2px;
+  }
+  [id] {
+    scroll-margin-top: 6.5rem;
+  }
+  ::selection {
+    background: var(--color-aqua-300);
+    color: var(--color-ink);
+  }
+}
+
+@layer components {
+  .container-site {
+    /* 1440px content width: less empty space at the sides on wide screens */
+    @apply mx-auto w-full max-w-[90rem] px-4 sm:px-6 lg:px-8;
+  }
+  .section {
+    @apply py-16 sm:py-20 lg:py-24;
+  }
+  .eyebrow {
+    @apply mb-3 inline-block text-sm font-semibold tracking-[0.14em] text-aqua-700 uppercase;
+  }
+  .btn-primary {
+    /* green button with black text = 7.6:1 contrast */
+    @apply btn bg-green text-ink shadow-card hover:bg-green-600 hover:shadow-lift motion-safe:hover:-translate-y-0.5;
+  }
+  .btn-navy {
+    @apply btn bg-navy text-white hover:bg-navy-900 hover:shadow-lift motion-safe:hover:-translate-y-0.5;
+  }
+  .btn-outline {
+    @apply btn border-2 border-navy text-navy hover:bg-navy hover:text-white;
+  }
+  .btn-outline-light {
+    @apply btn border-2 border-white text-white hover:bg-white hover:text-navy;
+  }
+  .card {
+    @apply rounded-2xl border border-line bg-white shadow-card;
+  }
+
+  /* Home hero: sizes follow the screen's width AND height (svh), so the whole
+     block - including the buttons - fits in the first view on short laptop screens. */
+  .hero-pad {
+    padding-block: clamp(1.5rem, 6svh, 5rem);
+  }
+  .hero-tag {
+    margin-bottom: clamp(1.125rem, 3svh, 1.5rem);
+  }
+  .hero-title {
+    font-size: clamp(1.75rem, min(8.2vw, 6.4svh), 4rem);
+    line-height: 1.1;
+  }
+  .hero-lead {
+    margin-top: clamp(0.75rem, 2.6svh, 1.5rem);
+    font-size: clamp(1rem, min(4.4vw, 2.5svh), 1.25rem);
+    line-height: 1.6;
+  }
+  .hero-actions {
+    margin-top: clamp(1.25rem, 4svh, 2.25rem);
+  }
+  .hero-points {
+    margin-top: clamp(1rem, 3.6svh, 2.5rem);
+  }
+  .field-label {
+    @apply mb-1.5 block text-sm font-semibold text-navy;
+  }
+  .field {
+    @apply block w-full rounded-xl border border-[#9fb0bf] bg-white px-4 py-3 text-base text-ink placeholder:text-[#5f7080] focus:border-aqua-700 focus:ring-2 focus:ring-aqua/40 focus:outline-none aria-[invalid=true]:border-red-700;
+  }
+  .field-error {
+    @apply mt-1.5 text-sm font-medium text-red-700;
+  }
+}
+
+/* Rich-text content (blog posts) */
+@layer components {
+  .prose-ics {
+    @apply text-lg leading-relaxed text-body;
+  }
+  .prose-ics > * + * {
+    @apply mt-5;
+  }
+  .prose-ics h2 {
+    @apply mt-10 text-2xl sm:text-3xl;
+  }
+  .prose-ics h3 {
+    @apply mt-8 text-xl sm:text-2xl;
+  }
+  .prose-ics a {
+    @apply link;
+  }
+  .prose-ics ul {
+    @apply list-disc space-y-2 pl-6;
+  }
+  .prose-ics ol {
+    @apply list-decimal space-y-2 pl-6;
+  }
+  .prose-ics blockquote {
+    @apply border-l-4 border-aqua bg-light px-5 py-4 text-navy italic;
+  }
+  .prose-ics strong {
+    @apply font-semibold text-ink;
+  }
+  .prose-ics hr {
+    @apply my-10 border-line;
+  }
+  .prose-ics code {
+    @apply rounded bg-light px-1.5 py-0.5 text-base;
+  }
+}
+
+/* Scroll-reveal using native scroll-driven animations (no JavaScript, never
+   hides content when unsupported, and disabled for reduced-motion users). */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Slide only (no fading), so text is always at full contrast */
+    .reveal {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 22%;
+    }
+  }
+}
+
+@keyframes reveal-up {
+  from {
+    transform: translateY(28px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
