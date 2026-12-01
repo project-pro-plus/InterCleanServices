@@ -36,7 +36,7 @@ export default function TermsPage() {
       <h2>3. Bookings</h2>
       <ul>
         <li>A booking is confirmed when we confirm the date, time, scope and price to you in writing (e-mail, WhatsApp or signed agreement).</li>
-        <li>Ongoing corporate contracts (such as scheduled carpet maintenance programmes) are governed by a separate written agreement.</li>
+        <li>Ongoing corporate contracts are governed by a separate written agreement.</li>
         <li>You agree to give our team safe access to the premises at the agreed time, along with electricity and water where needed.</li>
         <li>Please remove or secure valuables, fragile items, cash and confidential documents from areas to be cleaned, and tell us about any delicate surfaces, known defects or special care instructions before work starts.</li>
       </ul>

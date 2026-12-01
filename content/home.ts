@@ -59,15 +59,14 @@ export type BenefitIcon = (typeof whyChooseUs)[number]["icon"];
 // SAMPLE - VERIFY: confirm methods and scheduling claims.
 export const carpetFocus = {
   eyebrow: "Our core service",
-  title: "Carpet floors are what we do best",
+  title: "Expert carpet cleaning for high-traffic workplaces",
   text: "Commercial carpet is one of the biggest investments in a workplace. Regular professional cleaning removes the grit that wears fibres down, keeps colours bright and helps carpets last for years longer.",
   points: [
     "Fitted (wall-to-wall) carpets and carpet tiles",
     "Hot-water extraction and low-moisture cleaning",
     "Traffic-lane, stain and spot treatment",
-    "Scheduled maintenance programmes for busy floors",
     "After-hours and weekend work, dry by the next morning",
   ],
-  image: "/images/gallery/office-1-after.jpg",
-  imageAlt: "Clean carpeted open-plan office floor after professional carpet cleaning",
+  image: "/images/about/core-service-section.webp",
+  imageAlt: "Inter Clean technician giving a thumbs up beside a carpet extraction machine on a clean office carpet",
 };

@@ -61,11 +61,11 @@ export const serviceCategories: ServiceCategory[] = [
     icon: "carpet",
     tagline: "Our core service: deep-cleaned carpet floors for corporate spaces",
     summary:
-      "Deep extraction cleaning, stain removal and scheduled maintenance for fitted carpets and carpet tiles in offices, banks, hotels and other corporate premises.",
+      "Deep extraction cleaning and stain removal for fitted carpets and carpet tiles in offices, banks, hotels and other corporate premises.",
     intro:
       "Carpet floors take more punishment than any other surface in a workplace. Grit, coffee, ink and everyday foot traffic grind into the pile, dulling colours and shortening the life of an expensive asset. Carpet cleaning is our specialism: trained technicians, professional extraction equipment and after-hours scheduling, so your floors look fresh and are dry before your team returns.",
-    image: "/images/services/carpet-cleaning.jpg",
-    imageAlt: "Freshly cleaned grey carpet floor in an open-plan corporate office",
+    image: "/images/services/carpet-cleaning.webp",
+    imageAlt: "Technician deep cleaning an office carpet with a hot-water extraction machine",
     services: [
       {
         slug: "carpet-cleaning",
@@ -94,6 +94,9 @@ export const serviceCategories: ServiceCategory[] = [
           // SAMPLE - VERIFY
           { q: "How long until staff can walk on the carpet?", a: "Light foot traffic is fine after a few hours. Full drying usually takes 4 to 8 hours, and we use air movers to speed this up." },
           { q: "Can you clean outside our business hours?", a: "Yes. We regularly clean in the evenings, overnight and on weekends so the carpet is dry by the next working day." },
+          // SAMPLE - VERIFY
+          { q: "How often should office carpets be cleaned?", a: "We usually recommend a professional deep clean every 6 to 12 months, and more often for entrances, corridors and other high-traffic areas." },
+          { q: "Do you provide janitorial or daily cleaning staff?", a: "No. We provide non-janitorial specialist carpet cleaning only. We do not supply daily cleaning staff." },
           { q: "Do you clean carpet tiles as well as fitted carpet?", a: "Yes. We clean both wall-to-wall carpet and modular carpet tiles. We only clean carpet floors; we do not clean hard floors such as ceramic tiles or marble." },
         ],
       },
@@ -102,7 +105,7 @@ export const serviceCategories: ServiceCategory[] = [
         name: "Carpet Stain and Spot Removal",
         summary: "Targeted treatment of coffee, tea, ink, oil and other stains on office carpets.",
         description:
-          "Spills happen in every workplace. Our technicians identify the type of stain and the carpet fibre, then use the right professional spotting agents to remove it safely, without spreading the mark or damaging the colour. Ideal between scheduled deep cleans or before an important visit or event.",
+          "Spills happen in every workplace. Our technicians identify the type of stain and the carpet fibre, then use the right professional spotting agents to remove it safely, without spreading the mark or damaging the colour. Ideal between deep cleans or before an important visit or event.",
         included: [
           "Stain and fibre identification",
           "Colour-fastness test in a hidden area",
@@ -119,35 +122,7 @@ export const serviceCategories: ServiceCategory[] = [
         whoFor: ["Offices and reception areas", "Meeting rooms and boardrooms", "Hotels and function venues", "Banks and customer service halls"],
         faqs: [
           { q: "Can every stain be removed?", a: "Most stains are removed or greatly reduced. Some old or permanent stains, such as dye or bleach damage, may not come out fully; we will tell you honestly before we start." },
-          { q: "Can you treat just a few spots?", a: "Yes. We can visit for spot treatment only, or include it in a scheduled carpet maintenance programme." },
-        ],
-      },
-      {
-        slug: "carpet-maintenance",
-        name: "Scheduled Carpet Maintenance",
-        summary: "A planned programme of interim and deep carpet cleaning that keeps high-traffic floors looking their best all year.",
-        description:
-          "Regular, planned care is the most cost-effective way to protect commercial carpet. We agree a schedule with you that combines fast-drying interim cleaning for busy areas with periodic deep extraction for the whole floor, so your carpets never reach the point of looking tired. One contact person, documented visits and a fixed monthly or per-visit fee.",
-        included: [
-          "Carpet condition survey and traffic-zone map",
-          "Agreed schedule: monthly, quarterly or as you need",
-          "Low-moisture interim cleaning for entrances and corridors",
-          "Periodic full hot-water extraction deep cleaning",
-          "Spot and stain treatment on every visit",
-          "Visit report after each service",
-        ],
-        process: [
-          { title: "Survey", text: "We map high, medium and low traffic zones across your carpeted areas." },
-          { title: "Programme", text: "You receive a written schedule, scope and fixed fee for the year." },
-          { title: "Scheduled visits", text: "Our team cleans each zone at the agreed frequency, outside your working hours." },
-          { title: "Review", text: "We report on every visit and review the programme with you regularly." },
-        ],
-        whoFor: ["Corporate head offices", "Bank branch networks", "Hotels and hospitality groups", "Hospitals and clinics (administrative areas)", "Educational institutions"],
-        faqs: [
-          // SAMPLE - VERIFY
-          { q: "How often should office carpets be cleaned?", a: "We usually recommend interim cleaning of high-traffic areas every 1 to 3 months and a full deep clean every 6 to 12 months. We will suggest a schedule after the survey." },
-          { q: "Is this a janitorial contract?", a: "No. We provide non-janitorial specialist carpet care only. We do not supply daily cleaning staff." },
-          { q: "Is there a minimum contract period?", a: "No fixed minimum. Programmes are agreed in writing to suit your premises and budget." },
+          { q: "Can you treat just a few spots?", a: "Yes. We can visit for spot treatment only, or add it to a carpet deep clean." },
         ],
       },
     ],
@@ -161,8 +136,8 @@ export const serviceCategories: ServiceCategory[] = [
       "On-site deep cleaning of fabric and leather sofas in receptions, lobbies, lounges, waiting areas and executive offices.",
     intro:
       "Reception and lounge sofas are the first thing visitors sit on, and they collect dust, body oils, food spills and odours that vacuuming cannot remove. Our technicians clean them on-site, after hours if needed, using professional extraction machines and dedicated leather care, so your seating looks and feels fresh.",
-    image: "/images/services/sofa-cleaning.jpg",
-    imageAlt: "Technician cleaning a grey fabric sofa with an extraction machine",
+    image: "/images/services/sofa-cleaning.webp",
+    imageAlt: "Technician extraction cleaning a grey fabric sofa in an office lounge",
     services: [
       {
         slug: "sofa-cleaning",
@@ -227,8 +202,8 @@ export const serviceCategories: ServiceCategory[] = [
       "On-site cleaning of curtains, drapes and window blinds in offices, boardrooms, hotels and function halls, without taking them down.",
     intro:
       "Curtains and blinds trap dust, pollen, smoke and odours that make a room feel stale, and taking them down for washing is slow and disruptive. We clean most curtains and blinds while they are still hanging, restoring freshness and improving the air your staff and guests breathe.",
-    image: "/images/services/curtain-blind-cleaning.jpg",
-    imageAlt: "Technician steam cleaning hanging curtains on-site",
+    image: "/images/services/curtain-blind-cleaning.webp",
+    imageAlt: "Technicians steam cleaning curtains and cleaning window blinds in a boardroom",
     services: [
       {
         slug: "curtain-cleaning",

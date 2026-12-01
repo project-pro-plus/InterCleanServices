@@ -5,16 +5,16 @@ export type BlogImage = { readonly src: string; readonly label: string };
 // (which would make `.map((i) => i.src)` fail with "src does not exist on type never").
 export const blogImages: readonly BlogImage[] = [
   {
-    "src": "/images/blog/carpet-care.webp",
-    "label": "Carpet Care"
+    "src": "/images/blog/carpet-care-team.webp",
+    "label": "Carpet Care Team"
   },
   {
-    "src": "/images/blog/office-hygiene.webp",
-    "label": "Office Hygiene"
+    "src": "/images/blog/carpet-deep-cleaning.webp",
+    "label": "Carpet Deep Cleaning"
   },
   {
-    "src": "/images/blog/sofa-care.webp",
-    "label": "Sofa Care"
+    "src": "/images/blog/office-sofa-cleaning.webp",
+    "label": "Office Sofa Cleaning"
   }
 ];
 

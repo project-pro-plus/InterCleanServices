@@ -109,7 +109,7 @@ export default async function HomePage() {
       <section className="section" aria-labelledby="services-heading">
         <div className="container-site">
           <div className="mb-12 flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
-            <div className="max-w-2xl">
+            <div className="max-w-4xl">
               <p className="eyebrow">{SERVICE_TYPE}</p>
               <h2
                 id="services-heading"
@@ -138,7 +138,7 @@ export default async function HomePage() {
       {/* Carpet focus */}
       <section className="section bg-light" aria-labelledby="carpet-heading">
         <div className="container-site grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-3xl shadow-lift">
+          <div className="relative aspect-[3/2] overflow-hidden rounded-3xl shadow-lift">
             <Image
               src={imageUrl(carpetFocus.image)}
               alt={carpetFocus.imageAlt}
@@ -166,7 +166,7 @@ export default async function HomePage() {
                 Carpet cleaning services <Icon name="arrow-right" />
               </Link>
               <Link href={quoteHref("carpet-cleaning")} className="btn-outline grow sm:grow-0">
-                Get a carpet quote
+                Inquire for carpet cleaning
               </Link>
             </div>
           </div>
@@ -201,7 +201,7 @@ export default async function HomePage() {
       {/* Industries */}
       <section className="section bg-light" aria-labelledby="industries-heading">
         <div className="container-site">
-          <div className="mx-auto mb-12 max-w-2xl text-center">
+          <div className="mx-auto mb-12 max-w-4xl text-center">
             <p className="eyebrow">Industries we serve</p>
             <h2
               id="industries-heading"
@@ -265,7 +265,7 @@ export default async function HomePage() {
         <div className="container-site">
           <div className="mb-12 flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
             <div className="max-w-2xl">
-              <p className="eyebrow">Carpet care tips and news</p>
+              <p className="eyebrow">Cleaning tips and news</p>
               <h2
                 id="blog-heading"
                 className="text-3xl leading-tight sm:text-4xl"

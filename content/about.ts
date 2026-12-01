@@ -48,7 +48,7 @@ export const stats: { value: string; label: [string, string] }[] = [
 export const experience = [
   // SAMPLE - VERIFY: confirm the types of sites the team has actually cleaned
   "Deep extraction cleaning of fitted carpets and carpet tiles in offices, banks and hotels",
-  "Scheduled carpet maintenance programmes for high-traffic corporate floors",
+  "Stain and spot removal for high-traffic corporate carpets",
   "On-site cleaning of reception, lobby and boardroom sofas",
   "On-site curtain and blind cleaning for offices, hotels and function halls",
 ];

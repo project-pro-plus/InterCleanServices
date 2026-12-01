@@ -9,7 +9,7 @@ import { Icon } from "@/components/ui/Icon";
 export const metadata: Metadata = {
   title: "Corporate Carpet, Sofa, Curtain and Blind Cleaning",
   description:
-    "Non-janitorial specialist cleaning for corporate clients across Sri Lanka: carpet deep cleaning, stain removal and maintenance, plus sofa, curtain and blind cleaning.",
+    "Non-janitorial specialist cleaning for corporate clients across Sri Lanka: carpet deep cleaning and stain removal, plus sofa, curtain and blind cleaning.",
   alternates: { canonical: "/services" },
   openGraph: { title: "Non-Janitorial Services | Inter Clean Services", url: "/services" },
 };

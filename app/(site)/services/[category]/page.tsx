@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: PageProps<"/services/[categor
       title: `${title} | Inter Clean Services`,
       description: category.summary,
       url: `/services/${category.slug}`,
-      images: [{ url: category.image, width: 1200, height: 800, alt: category.imageAlt }],
+      images: [{ url: category.image, width: 1672, height: 941, alt: category.imageAlt }],
     },
   };
 }
@@ -125,7 +125,7 @@ export default async function CategoryPage({ params }: PageProps<"/services/[cat
                     <Icon name={c.icon} className="size-6" />
                   </span>
                   <span>
-                    <span className="block text-xs font-semibold tracking-wider text-aqua-700 uppercase">{c.featured ? "Core service" : "Corporate"}</span>
+                    {c.featured && <span className="block text-xs font-semibold tracking-wider text-aqua-700 uppercase">Core service</span>}
                     <span className="font-heading font-semibold text-navy">{c.name}</span>
                   </span>
                 </Link>

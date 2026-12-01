@@ -357,7 +357,7 @@ These were written as realistic sample content for a mid-sized company. Each is 
 | 8 | Equipment owned (extraction machines, low-moisture carpet machines, HEPA vacuums, steam cleaners, air movers, spotting kits) | `content/about.ts` (`equipment`) |
 | 9 | Certificates (3 labelled placeholders) | `content/about.ts` (`certifications`) |
 | 10 | Opening hours: Mon-Sat 8:00 AM - 6:00 PM, Sunday by appointment | `content/site.ts` |
-| 11 | Drying times and cleaning frequencies in FAQs (e.g. "4 to 8 hours drying", "interim cleaning every 1 to 3 months") and the home page carpet section | `content/services.ts`, `content/home.ts` (`carpetFocus`) |
+| 11 | Drying times and cleaning frequencies in FAQs (e.g. "4 to 8 hours drying", "deep clean every 6 to 12 months") and the home page carpet section | `content/services.ts`, `content/home.ts` (`carpetFocus`) |
 | 11a | ~~Service scope~~ confirmed by client: corporate clients only, non-janitorial; carpet floors (main focus), sofas, curtains and blinds; no homes, hard-floor/tile, mattress or car-seat cleaning | `content/services.ts` |
 | 12 | Home page claims "Trained, vetted teams" and "Supervisors inspect our work" | `content/home.ts` |
 

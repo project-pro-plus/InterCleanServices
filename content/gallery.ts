@@ -21,6 +21,15 @@ export interface GalleryItem {
 // Real before/after photos of Inter Clean jobs. The first two are also shown on the home page.
 export const galleryItems: GalleryItem[] = [
   {
+    id: "carpet-office-walkway",
+    title: "Office carpet, heavily stained walkway",
+    category: "Carpet",
+    before: "/images/gallery/carpet-3-before.webp",
+    after: "/images/gallery/carpet-3-after.webp",
+    beforeAlt: "Office carpet walkway with dark traffic marks and large stains before cleaning",
+    afterAlt: "The same office carpet walkway clean and even after deep cleaning",
+  },
+  {
     id: "carpet-office-tiles",
     title: "Office carpet, workstation area",
     category: "Carpet",
@@ -46,14 +55,5 @@ export const galleryItems: GalleryItem[] = [
     after: "/images/gallery/office-1-after.jpg",
     beforeAlt: "Heavily soiled carpet in an open-plan office before cleaning",
     afterAlt: "Clean, even carpet across the open-plan office after cleaning",
-  },
-  {
-    id: "sofa-l-shape",
-    title: "L-shaped fabric sofa",
-    category: "Sofa",
-    before: "/images/gallery/sofa-2-before.jpg",
-    after: "/images/gallery/sofa-2-after.jpg",
-    beforeAlt: "L-shaped sofa with dull, soiled fabric before cleaning",
-    afterAlt: "L-shaped sofa with refreshed fabric after cleaning",
   },
 ];
