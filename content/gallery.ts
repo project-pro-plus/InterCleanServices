@@ -48,12 +48,12 @@ export const galleryItems: GalleryItem[] = [
     afterAlt: "The same fabric sofa clean and bright after cleaning",
   },
   {
-    id: "office-workstations",
-    title: "Open-plan office carpet",
+    id: "carpet-office-desk-stains",
+    title: "Office carpet, coffee and ink stains",
     category: "Carpet",
-    before: "/images/gallery/office-1-before.jpg",
-    after: "/images/gallery/office-1-after.jpg",
-    beforeAlt: "Heavily soiled carpet in an open-plan office before cleaning",
-    afterAlt: "Clean, even carpet across the open-plan office after cleaning",
+    before: "/images/gallery/carpet-1-before.webp",
+    after: "/images/gallery/carpet-1-after.webp",
+    beforeAlt: "Blue office carpet beside a desk with coffee, ink and water-ring stains before cleaning",
+    afterAlt: "The same blue office carpet stain-free and even after cleaning",
   },
 ];

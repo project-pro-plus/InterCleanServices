@@ -558,7 +558,7 @@ async function main() {
     ["sofa1", "sofa-1", 101],
     ["sofa2", "sofa-2", 202],
     ["carpet2", "carpet-2", 404],
-    ["office1", "office-1", 505],
+    ["carpet1", "carpet-1", 303],
   ];
   for (const [kind, name, seed] of pairs) {
     const { before, after } = galleryPair(kind, seed);

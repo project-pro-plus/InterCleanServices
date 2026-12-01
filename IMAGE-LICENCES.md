@@ -16,7 +16,7 @@ royalty-free stock photos. Keep the same file names and no code changes are need
 | `public/images/services/carpet-cleaning.webp` | Carpet cleaning - extraction cleaning an office carpet | Supplied by Inter Clean Services | VERIFY: confirm you own or have a licence for this photo |
 | `public/images/services/sofa-cleaning.webp` | Sofa cleaning - fabric sofa in an office lounge | Supplied by Inter Clean Services | VERIFY: confirm you own or have a licence for this photo |
 | `public/images/services/curtain-blind-cleaning.webp` | Curtain and blind cleaning in a boardroom | Supplied by Inter Clean Services | VERIFY: confirm you own or have a licence for this photo |
-| `public/images/gallery/*-before.*`, `*-after.*` (8 files: carpet-2, carpet-3, office-1, sofa-1) | Before/after pairs | Supplied by Inter Clean Services | VERIFY: confirm you own or have a licence for these photos |
+| `public/images/gallery/*-before.*`, `*-after.*` (8 files: carpet-1, carpet-2, carpet-3, sofa-1) | Before/after pairs | Supplied by Inter Clean Services | VERIFY: confirm you own or have a licence for these photos |
 | `public/images/blog/carpet-deep-cleaning.webp`, `office-sofa-cleaning.webp`, `carpet-care-team.webp` | Blog featured images | AI-generated, supplied by Inter Clean Services | VERIFY: confirm the image tool's licence allows commercial use |
 | `public/images/blog/default.webp` | Blog featured image | Original artwork (generated) | Placeholder |
 | `public/images/about/about_1.jpg` | About - "Our story" image (equipment in an office lobby) | Supplied by Inter Clean Services | VERIFY: confirm you own or have a licence for this photo |
