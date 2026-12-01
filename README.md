@@ -27,7 +27,7 @@ MongoDB Atlas (Mongoose), Zod, Nodemailer, bcrypt (bcryptjs) and jose.
 
 ## 1. What is included
 
-**Public pages**: Home, Services overview, 5 service category pages, About Us, Before/After Gallery,
+**Public pages**: Home, Services overview, 3 service category pages (carpet, sofa, curtain and blind), About Us, Before/After Gallery,
 Blog (list with pages, single post), Contact Us, Privacy Policy, Terms of Service and a 404 page.
 
 - Sticky header with a Services dropdown, mobile menu and tap-to-call button
@@ -351,13 +351,14 @@ These were written as realistic sample content for a mid-sized company. Each is 
 | 2 | Investment claims: modern equipment, structured training, written checklists | `content/about.ts` (`story`) |
 | 3 | ~~"40+ years in operation"~~ confirmed by client | `content/about.ts` (`stats`) |
 | 4 | "60+ trained cleaning staff" | `content/about.ts` (`stats`) |
-| 5 | "500+ homes and businesses served" | `content/about.ts` (`stats`) |
+| 5 | "500+ corporate sites served" | `content/about.ts` (`stats`) |
 | 6 | "25 districts covered island-wide" | `content/about.ts` (`stats`) |
 | 7 | Types of work the team has done (experience list) | `content/about.ts` (`experience`) |
-| 8 | Equipment owned (extraction machines, scrubbers, HEPA vacuums, steam cleaners, air movers) | `content/about.ts` (`equipment`) |
+| 8 | Equipment owned (extraction machines, low-moisture carpet machines, HEPA vacuums, steam cleaners, air movers, spotting kits) | `content/about.ts` (`equipment`) |
 | 9 | Certificates (3 labelled placeholders) | `content/about.ts` (`certifications`) |
 | 10 | Opening hours: Mon-Sat 8:00 AM - 6:00 PM, Sunday by appointment | `content/site.ts` |
-| 11 | Service durations and drying times in FAQs (e.g. "3-bedroom house in one day with a team of four", "car 2 to 3 hours", "4 to 8 hours drying") | `content/services.ts` |
+| 11 | Drying times and cleaning frequencies in FAQs (e.g. "4 to 8 hours drying", "interim cleaning every 1 to 3 months") and the home page carpet section | `content/services.ts`, `content/home.ts` (`carpetFocus`) |
+| 11a | ~~Service scope~~ confirmed by client: corporate clients only, non-janitorial; carpet floors (main focus), sofas, curtains and blinds; no homes, hard-floor/tile, mattress or car-seat cleaning | `content/services.ts` |
 | 12 | Home page claims "Trained, vetted teams" and "Supervisors inspect our work" | `content/home.ts` |
 
 No testimonials or client names were invented.

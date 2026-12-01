@@ -497,7 +497,7 @@ function ogImage(w, h) {
     </g>
     <text x="320" y="270" font-family="Arial, sans-serif" font-size="74" font-weight="700" fill="#FFFFFF">Inter Clean Services</text>
     <text x="324" y="345" font-family="Arial, sans-serif" font-size="40" font-weight="700" fill="${C.aquaLight}">Deep Clean. Fresh Living.</text>
-    <text x="324" y="430" font-family="Arial, sans-serif" font-size="28" fill="#DCEAF2">Office, deep, upholstery, carpet and car-seat cleaning</text>
+    <text x="324" y="430" font-family="Arial, sans-serif" font-size="28" fill="#DCEAF2">Corporate carpet, sofa, curtain and blind cleaning</text>
     <text x="324" y="472" font-family="Arial, sans-serif" font-size="28" fill="#DCEAF2">Island-wide, Sri Lanka  |  interclean.lk  |  +94 77 594 6040</text>`,
   );
 }
@@ -516,6 +516,8 @@ function certificatePlaceholder(n) {
 // Never overwrite a real photo that has replaced a placeholder: existing files are
 // skipped unless you run `npm run images:placeholders -- --force`.
 const FORCE = process.argv.includes("--force");
+// `--og` regenerates only the social-share image (public/images/og-default.jpg).
+const OG_ONLY = process.argv.includes("--og");
 
 function keepExisting(target) {
   if (FORCE || !existsSync(target)) return false;
@@ -531,16 +533,22 @@ async function webp(svgString, file, quality = 80) {
   console.log("  ✓", path.relative(ROOT, target));
 }
 
+async function writeOg() {
+  const og = path.join(OUT, "og-default.jpg");
+  if (!OG_ONLY && keepExisting(og)) return;
+  await sharp(Buffer.from(ogImage(1200, 630))).jpeg({ quality: 86 }).toFile(og);
+  console.log("  ✓", path.relative(ROOT, og));
+}
+
 async function main() {
+  if (OG_ONLY) return writeOg();
   console.log("Generating placeholder images...");
   await webp(heroScene(1920, 1080), "hero/hero-office-clean.webp", 72);
 
   const services = {
-    "office-janitorial": "office",
-    "deep-post-construction": "sparkle",
-    "sofa-mattress": "sofa",
-    "carpet-curtain": "carpet",
-    "car-seat-upholstery": "car",
+    "carpet-cleaning": "carpet",
+    "sofa-cleaning": "sofa",
+    "curtain-blind-cleaning": "carpet",
   };
   for (const [slug, kind] of Object.entries(services)) {
     await webp(serviceScene(kind, 1200, 800), `services/${slug}.webp`);
@@ -549,10 +557,8 @@ async function main() {
   const pairs = [
     ["sofa1", "sofa-1", 101],
     ["sofa2", "sofa-2", 202],
-    ["carpet1", "carpet-1", 303],
     ["carpet2", "carpet-2", 404],
     ["office1", "office-1", 505],
-    ["mattress1", "mattress-1", 606],
   ];
   for (const [kind, name, seed] of pairs) {
     const { before, after } = galleryPair(kind, seed);
@@ -560,18 +566,14 @@ async function main() {
     await webp(after, `gallery/${name}-after.webp`);
   }
 
-  for (const kind of ["default", "sofa-care", "office-hygiene", "carpet-care", "mattress-care", "move-in"]) {
+  for (const kind of ["default", "sofa-care", "office-hygiene", "carpet-care"]) {
     await webp(blogScene(kind, 1200, 675), `blog/${kind}.webp`);
   }
 
   await webp(teamPlaceholder(1200, 800), "about/team-placeholder.webp");
   await webp(equipmentScene(1200, 800), "about/equipment.webp");
 
-  const og = path.join(OUT, "og-default.jpg");
-  if (!keepExisting(og)) {
-    await sharp(Buffer.from(ogImage(1200, 630))).jpeg({ quality: 86 }).toFile(og);
-    console.log("  ✓", path.relative(ROOT, og));
-  }
+  await writeOg();
 
   for (const n of [1, 2, 3]) {
     const file = path.join(OUT, "certificates", `certificate-placeholder-${n}.svg`);

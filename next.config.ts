@@ -45,6 +45,17 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
     qualities: [60, 75, 85],
   },
+  // Old service pages (before the site focused on corporate carpet, sofa,
+  // curtain and blind cleaning) redirect to their nearest replacement.
+  async redirects() {
+    return [
+      { source: "/services/carpet-curtain", destination: "/services/carpet-cleaning", permanent: true },
+      { source: "/services/sofa-mattress", destination: "/services/sofa-cleaning", permanent: true },
+      { source: "/services/office-janitorial", destination: "/services", permanent: true },
+      { source: "/services/deep-post-construction", destination: "/services", permanent: true },
+      { source: "/services/car-seat-upholstery", destination: "/services", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

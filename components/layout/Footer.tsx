@@ -13,8 +13,8 @@ export function Footer() {
         <div className="lg:col-span-4">
           <Logo variant="white" />
           <p className="mt-5 max-w-sm leading-relaxed">
-            {site.legalName} provides professional office, deep, post-construction and upholstery cleaning for businesses and
-            homes across Sri Lanka.
+            {site.legalName} provides non-janitorial specialist cleaning for corporate clients across Sri Lanka: carpet
+            floors, sofas, curtains and blinds.
           </p>
           <p className="mt-3 font-heading font-semibold text-aqua-300">{site.tagline}</p>
           <SocialLinks className="mt-6" variant="dark" />
@@ -129,7 +129,7 @@ export function Footer() {
               rel="noopener noreferrer"
               className="font-semibold text-aqua-300 hover:underline"
             >
-              10XCreative
+              10X Creative
             </a>
           </p>
         </div>

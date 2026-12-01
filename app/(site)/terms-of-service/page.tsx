@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <LegalLayout title="Terms of Service" updated="27 November 2026">
+    <LegalLayout title="Terms of Service" updated="1 December 2026">
       <p>
         These Terms of Service (&ldquo;Terms&rdquo;) apply to your use of {site.domain} and to cleaning services provided by{" "}
         {site.legalName} (&ldquo;Inter Clean Services&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;), a company registered in Sri Lanka.
@@ -36,8 +36,8 @@ export default function TermsPage() {
       <h2>3. Bookings</h2>
       <ul>
         <li>A booking is confirmed when we confirm the date, time, scope and price to you in writing (e-mail, WhatsApp or signed agreement).</li>
-        <li>Corporate contracts (such as janitorial contracts) are governed by a separate written agreement.</li>
-        <li>You agree to give our team safe access to the premises or vehicle at the agreed time, along with electricity and water where needed.</li>
+        <li>Ongoing corporate contracts (such as scheduled carpet maintenance programmes) are governed by a separate written agreement.</li>
+        <li>You agree to give our team safe access to the premises at the agreed time, along with electricity and water where needed.</li>
         <li>Please remove or secure valuables, fragile items, cash and confidential documents from areas to be cleaned, and tell us about any delicate surfaces, known defects or special care instructions before work starts.</li>
       </ul>
 
@@ -51,7 +51,7 @@ export default function TermsPage() {
 
       <h2>5. Payment</h2>
       <ul>
-        <li>Payment terms are stated on the quotation or invoice. Unless agreed otherwise, home services are payable on completion and corporate invoices within the period stated on the invoice.</li>
+        <li>Payment terms are stated on the quotation or invoice. Unless agreed otherwise, invoices are payable within the period stated on the invoice.</li>
         <li>Prices are in Sri Lankan Rupees (LKR) and include or exclude taxes as stated on the quotation.</li>
       </ul>
 

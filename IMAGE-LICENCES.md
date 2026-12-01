@@ -10,17 +10,15 @@ royalty-free stock photos. Keep the same file names and no code changes are need
 
 | File | What it shows | Source / licence | Status |
 | --- | --- | --- | --- |
-| `public/images/hero/hero-office-clean.webp` | Home hero (laptop/desktop) - two cleaners in an office lobby | Supplied by Inter Clean Services | VERIFY: confirm you own or have a licence for this photo |
-| `public/images/hero/hero-office-clean-mobile.webp` | Home hero (phone/portrait tablet) - same scene, portrait crop | Supplied by Inter Clean Services | VERIFY: confirm you own or have a licence for this photo |
+| `public/images/hero/hero-office-clean.webp` | Home hero (laptop/desktop) - technician extraction-cleaning an office carpet | Supplied by Inter Clean Services | VERIFY: confirm you own or have a licence for this photo |
+| `public/images/hero/hero-office-clean-mobile.webp` | Home hero (phone/portrait tablet) - same scene, portrait version | Supplied by Inter Clean Services | VERIFY: confirm you own or have a licence for this photo |
 | `public/images/hero/hero-common-pages.webp` | Inner-page banner (About, Services, Gallery, Contact) - cleaner vacuuming a sofa | Supplied by Inter Clean Services | VERIFY: confirm you own or have a licence for this photo |
-| `public/images/services/office-janitorial.jpg` | Office cleaning | Supplied by Inter Clean Services | VERIFY: confirm you own or have a licence for this photo |
-| `public/images/services/deep-post-construction.jpg` | Deep cleaning | Supplied by Inter Clean Services | VERIFY: confirm you own or have a licence for this photo |
-| `public/images/services/sofa-mattress.jpg` | Sofa cleaning | Supplied by Inter Clean Services | VERIFY: confirm you own or have a licence for this photo |
-| `public/images/services/carpet-curtain.jpg` | Carpet and curtains | Supplied by Inter Clean Services | VERIFY: confirm you own or have a licence for this photo |
-| `public/images/services/car-seat-upholstery.jpg` | Car seats | Supplied by Inter Clean Services | VERIFY: confirm you own or have a licence for this photo |
-| `public/images/gallery/*-before.jpg`, `*-after.jpg` (12 files) | Before/after pairs | Supplied by Inter Clean Services | VERIFY: confirm you own or have a licence for these photos |
+| `public/images/services/carpet-cleaning.jpg` | Carpet cleaning - clean office carpet (copy of `gallery/carpet-2-after.jpg`) | Supplied by Inter Clean Services | VERIFY: confirm you own or have a licence for this photo |
+| `public/images/services/sofa-cleaning.jpg` | Sofa cleaning | Supplied by Inter Clean Services | VERIFY: confirm you own or have a licence for this photo. Shows a home setting - replace with a corporate sofa photo when available |
+| `public/images/services/curtain-blind-cleaning.jpg` | Curtain cleaning | Supplied by Inter Clean Services | VERIFY: confirm you own or have a licence for this photo. Shows a home setting - replace with a corporate curtain/blind photo when available |
+| `public/images/gallery/*-before.jpg`, `*-after.jpg` (8 files) | Before/after pairs | Supplied by Inter Clean Services | VERIFY: confirm you own or have a licence for these photos |
 | `public/images/blog/carpet-care.webp`, `office-hygiene.webp`, `sofa-care.webp` | Blog featured images | AI-generated, supplied by Inter Clean Services | VERIFY: confirm the image tool's licence allows commercial use |
-| `public/images/blog/default.webp`, `mattress-care.webp`, `move-in.webp` | Blog featured images | Original artwork (generated) | Placeholder |
+| `public/images/blog/default.webp` | Blog featured image | Original artwork (generated) | Placeholder |
 | `public/images/about/about_1.jpg` | About - "Our story" image (equipment in an office lobby) | Supplied by Inter Clean Services | VERIFY: confirm you own or have a licence for this photo |
 | `public/images/about/about_2.jpg` | About - equipment section image (clean office reception) | Supplied by Inter Clean Services | VERIFY: confirm you own or have a licence for this photo |
 | `public/images/certificates/certificate-placeholder-*.svg` | Certificate logos | Original artwork, labelled "placeholder" | Must be replaced with real certificate logos |

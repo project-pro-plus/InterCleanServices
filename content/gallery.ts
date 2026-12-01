@@ -4,7 +4,7 @@
  * the same size and framing (recommended 1200 x 900).
  */
 
-export const galleryFilters = ["All", "Sofa", "Carpet", "Office", "Mattress"] as const;
+export const galleryFilters = ["All", "Carpet", "Sofa"] as const;
 export type GalleryCategory = Exclude<(typeof galleryFilters)[number], "All">;
 
 export interface GalleryItem {
@@ -18,8 +18,17 @@ export interface GalleryItem {
   afterAlt: string;
 }
 
-// Real before/after photos of Inter Clean jobs.
+// Real before/after photos of Inter Clean jobs. The first two are also shown on the home page.
 export const galleryItems: GalleryItem[] = [
+  {
+    id: "carpet-office-tiles",
+    title: "Office carpet, workstation area",
+    category: "Carpet",
+    before: "/images/gallery/carpet-2-before.jpg",
+    after: "/images/gallery/carpet-2-after.jpg",
+    beforeAlt: "Stained office carpet between workstations before cleaning",
+    afterAlt: "The same office carpet evenly clean after extraction cleaning",
+  },
   {
     id: "sofa-fabric-3-seater",
     title: "Fabric 3-seater sofa",
@@ -30,48 +39,21 @@ export const galleryItems: GalleryItem[] = [
     afterAlt: "The same fabric sofa clean and bright after cleaning",
   },
   {
+    id: "office-workstations",
+    title: "Open-plan office carpet",
+    category: "Carpet",
+    before: "/images/gallery/office-1-before.jpg",
+    after: "/images/gallery/office-1-after.jpg",
+    beforeAlt: "Heavily soiled carpet in an open-plan office before cleaning",
+    afterAlt: "Clean, even carpet across the open-plan office after cleaning",
+  },
+  {
     id: "sofa-l-shape",
-    title: "L-shaped family sofa",
+    title: "L-shaped fabric sofa",
     category: "Sofa",
     before: "/images/gallery/sofa-2-before.jpg",
     after: "/images/gallery/sofa-2-after.jpg",
     beforeAlt: "L-shaped sofa with dull, soiled fabric before cleaning",
     afterAlt: "L-shaped sofa with refreshed fabric after cleaning",
-  },
-  {
-    id: "carpet-living-room",
-    title: "Living-room rug",
-    category: "Carpet",
-    before: "/images/gallery/carpet-1-before.jpg",
-    after: "/images/gallery/carpet-1-after.jpg",
-    beforeAlt: "Rug with traffic marks and spills before cleaning",
-    afterAlt: "Rug with restored colour after deep cleaning",
-  },
-  {
-    id: "carpet-office-tiles",
-    title: "Office carpet tiles",
-    category: "Carpet",
-    before: "/images/gallery/carpet-2-before.jpg",
-    after: "/images/gallery/carpet-2-after.jpg",
-    beforeAlt: "Office carpet tiles with stains before cleaning",
-    afterAlt: "Office carpet tiles evenly clean after extraction cleaning",
-  },
-  {
-    id: "office-workstations",
-    title: "Open-plan office",
-    category: "Office",
-    before: "/images/gallery/office-1-before.jpg",
-    after: "/images/gallery/office-1-after.jpg",
-    beforeAlt: "Dusty office workstation area before cleaning",
-    afterAlt: "Clean, tidy office workstation area after cleaning",
-  },
-  {
-    id: "mattress-queen",
-    title: "Queen-size mattress",
-    category: "Mattress",
-    before: "/images/gallery/mattress-1-before.jpg",
-    after: "/images/gallery/mattress-1-after.jpg",
-    beforeAlt: "Mattress with sweat stains before cleaning",
-    afterAlt: "The same mattress fresh and stain-free after cleaning",
   },
 ];

@@ -126,9 +126,9 @@ export function ContactForm({ serviceGroups, preselected = "" }: { serviceGroups
         </div>
         <div>
           <label htmlFor="cf-company" className="field-label">
-            Company <span className="font-normal text-muted">(optional)</span>
+            Company / organisation <span aria-hidden="true" className="text-red-700">*</span>
           </label>
-          <input {...fieldProps("company")} type="text" autoComplete="organization" maxLength={120} defaultValue={values.company} className="field" />
+          <input {...fieldProps("company")} type="text" autoComplete="organization" required maxLength={120} defaultValue={values.company} className="field" />
           {errorText("company")}
         </div>
         <div>
@@ -165,7 +165,7 @@ export function ContactForm({ serviceGroups, preselected = "" }: { serviceGroups
           <label htmlFor="cf-quantity" className="field-label">
             Quantity or size <span className="font-normal text-muted">(optional)</span>
           </label>
-          <input {...fieldProps("quantity")} type="text" maxLength={120} placeholder="e.g. 5-seater sofa, 2,000 sq ft office" defaultValue={values.quantity} className="field" />
+          <input {...fieldProps("quantity")} type="text" maxLength={120} placeholder="e.g. 2,000 sq ft office carpet, 3 lobby sofas" defaultValue={values.quantity} className="field" />
           {errorText("quantity")}
         </div>
         <div>
@@ -181,7 +181,7 @@ export function ContactForm({ serviceGroups, preselected = "" }: { serviceGroups
         <label htmlFor="cf-message" className="field-label">
           Message <span className="font-normal text-muted">(optional)</span>
         </label>
-        <textarea {...fieldProps("message")} rows={5} maxLength={2000} placeholder="Tell us about the space, stains, access or timing." defaultValue={values.message} className="field" />
+        <textarea {...fieldProps("message")} rows={5} maxLength={2000} placeholder="Tell us about the premises, carpet type, stains, access or timing." defaultValue={values.message} className="field" />
         {errorText("message")}
       </div>
 

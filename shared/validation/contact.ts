@@ -50,7 +50,7 @@ export const contactSchema = z.object({
     .min(1, "Please enter your email address.")
     .max(254, "Email address is too long.")
     .pipe(z.email("Please enter a valid email address.")),
-  company: optionalSingleLine("company", 120),
+  company: singleLine("company or organisation", 2, 120),
   area: singleLine("area or city", 2, 100),
   service: z.enum(serviceSlugs, { error: "Please choose a service." }),
   quantity: optionalSingleLine("quantity or size", 120),

@@ -1,9 +1,9 @@
 /** Blog categories offered in the admin editor. Add or rename freely. */
 export const blogCategories = [
-  "Home Care Tips",
-  "Office Hygiene",
-  "Upholstery Care",
   "Carpet Care",
+  "Upholstery Care",
+  "Curtain and Blind Care",
+  "Workplace Tips",
   "Company News",
 ] as const;
 

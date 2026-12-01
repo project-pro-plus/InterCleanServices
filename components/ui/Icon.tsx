@@ -132,6 +132,15 @@ const paths: Record<string, React.ReactNode> = {
       <path d="M2 6h2M2 10h2M2 14h2M2 18h2M20 6h2M20 10h2M20 14h2M20 18h2" />
     </>
   ),
+  blinds: (
+    <>
+      <path d="M3 4h18" />
+      <path d="M5 4v12M19 4v12" />
+      <path d="M5 8h14M5 12h14M5 16h14" />
+      <path d="M16 16v3" />
+      <circle cx="16" cy="20" r="1" />
+    </>
+  ),
   car: (
     <>
       <path d="M4 16v-4l2-5h12l2 5v4Z" />

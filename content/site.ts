@@ -13,7 +13,7 @@ export const site = {
   shortName: "ICS",
   tagline: "Deep Clean. Fresh Living.",
   description:
-    "Professional office, deep, post-construction, sofa, mattress, carpet, curtain and car-seat cleaning across Sri Lanka. Trained teams, modern equipment and fast quotes.",
+    "Non-janitorial specialist cleaning for corporate clients across Sri Lanka: carpet deep cleaning first, plus sofa, curtain and blind cleaning. Trained technicians, professional equipment and fast quotes.",
   domain: "interclean.lk",
   contactPerson: { name: "Jothiyraj Muthalisamy", role: "CEO" },
   email: "sales@interclean.lk",

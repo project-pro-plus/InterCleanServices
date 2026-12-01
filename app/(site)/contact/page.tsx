@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { serviceCategories, serviceGroups, serviceSlugs } from "@/content/services";
+import { serviceCategories, serviceSlugs } from "@/content/services";
 import { hasSocialLinks, isPlaceholder, mailHref, site, telHref } from "@/content/site";
 import { whatsappHref } from "@/shared/whatsapp";
 import { PageHero } from "@/components/ui/PageHero";
@@ -9,7 +9,7 @@ import { ContactForm, type ServiceOptionGroup } from "@/components/contact/Conta
 
 export const metadata: Metadata = {
   title: "Contact Us - Get a Free Quote",
-  description: `Request a free cleaning quote from Inter Clean Services. Call or WhatsApp ${site.phoneDisplay} or e-mail ${site.email}. We reply within 2 hours.`,
+  description: `Request a free quote for corporate carpet, sofa, curtain or blind cleaning from Inter Clean Services. Call or WhatsApp ${site.phoneDisplay} or e-mail ${site.email}. We reply within 2 hours.`,
   alternates: { canonical: "/contact" },
   openGraph: { title: "Contact Inter Clean Services", url: "/contact" },
 };
@@ -17,11 +17,9 @@ export const metadata: Metadata = {
 export default async function ContactPage({ searchParams }: PageProps<"/contact">) {
   const requested = (await searchParams).service;
   const preselected = typeof requested === "string" && serviceSlugs.includes(requested) ? requested : "";
-  const groups: ServiceOptionGroup[] = serviceGroups.map((group) => ({
-    group,
-    options: serviceCategories
-      .filter((c) => c.group === group)
-      .flatMap((c) => c.services.map((s) => ({ value: s.slug, label: s.name }))),
+  const groups: ServiceOptionGroup[] = serviceCategories.map((c) => ({
+    group: c.name,
+    options: c.services.map((s) => ({ value: s.slug, label: s.name })),
   }));
   const addressIsPlaceholder = isPlaceholder(site.address.full);
   const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(`${site.address.full}, ${site.address.countryName}`)}&output=embed`;
@@ -45,7 +43,7 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
         <div className="container-site grid gap-12 lg:grid-cols-[1.5fr_1fr]">
           <div id="quote" className="card p-6 sm:p-10">
             <h2 className="text-2xl sm:text-3xl">Request a quote</h2>
-            <p className="mt-2 mb-8 text-muted">Tell us a little about the job and we will prepare a clear, fixed quotation.</p>
+            <p className="mt-2 mb-8 text-muted">Tell us a little about your premises and we will prepare a clear, fixed quotation. We serve corporate clients only.</p>
             <ContactForm serviceGroups={groups} preselected={preselected} />
           </div>
 

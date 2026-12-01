@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getCategory, quoteHref, serviceCategories, serviceHref } from "@/content/services";
+import { SERVICE_TYPE, getCategory, quoteHref, serviceCategories, serviceHref } from "@/content/services";
 import { imageUrl } from "@/shared/images";
 import { absoluteUrl } from "@/shared/site-url";
 import { PageHero } from "@/components/ui/PageHero";
@@ -22,10 +22,10 @@ export async function generateMetadata({ params }: PageProps<"/services/[categor
   const { category: slug } = await params;
   const category = getCategory(slug);
   if (!category) return {};
-  const title = `${category.name} Cleaning`;
+  const title = `Corporate ${category.name}`;
   return {
     title,
-    description: `${category.summary} Serving ${category.group === "Corporate" ? "businesses" : "homes"} island-wide in Sri Lanka.`,
+    description: `${category.summary} Non-janitorial service for corporate clients island-wide in Sri Lanka.`,
     alternates: { canonical: `/services/${category.slug}` },
     openGraph: {
       title: `${title} | Inter Clean Services`,
@@ -52,8 +52,9 @@ export default async function CategoryPage({ params }: PageProps<"/services/[cat
   const serviceSchema = {
     "@context": "https://schema.org",
     "@type": "Service",
-    name: `${category.name} Cleaning`,
+    name: category.name,
     serviceType: category.name,
+    audience: { "@type": "BusinessAudience", audienceType: "Corporate clients" },
     description: category.summary,
     areaServed: { "@type": "Country", name: "Sri Lanka" },
     provider: { "@id": `${absoluteUrl("/")}#business` },
@@ -66,8 +67,8 @@ export default async function CategoryPage({ params }: PageProps<"/services/[cat
       <JsonLd data={faqSchema} />
       <OpenFromHash />
       <PageHero
-        eyebrow={`${category.group} cleaning`}
-        title={`${category.name} Cleaning`}
+        eyebrow={category.featured ? `Core service · ${SERVICE_TYPE}` : SERVICE_TYPE}
+        title={category.name}
         description={category.tagline}
         crumbs={[{ label: "Services", href: "/services" }, { label: category.name }]}
       >
@@ -116,7 +117,7 @@ export default async function CategoryPage({ params }: PageProps<"/services/[cat
           <h2 id="other-services" className="mb-8 text-2xl sm:text-3xl">
             Other services
           </h2>
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="grid gap-4 sm:grid-cols-2">
             {others.map((c) => (
               <li key={c.slug}>
                 <Link href={serviceHref(c.slug)} className="card flex h-full items-center gap-4 p-5 transition-shadow hover:shadow-lift">
@@ -124,7 +125,7 @@ export default async function CategoryPage({ params }: PageProps<"/services/[cat
                     <Icon name={c.icon} className="size-6" />
                   </span>
                   <span>
-                    <span className="block text-xs font-semibold tracking-wider text-aqua-700 uppercase">{c.group}</span>
+                    <span className="block text-xs font-semibold tracking-wider text-aqua-700 uppercase">{c.featured ? "Core service" : "Corporate"}</span>
                     <span className="font-heading font-semibold text-navy">{c.name}</span>
                   </span>
                 </Link>
@@ -135,9 +136,9 @@ export default async function CategoryPage({ params }: PageProps<"/services/[cat
       </section>
 
       <CtaBand
-        title={`Need ${category.name.toLowerCase()} cleaning?`}
+        title={`Need ${category.name.toLowerCase()}?`}
         quoteHref={quoteHref(category.services[0].slug)}
-        serviceName={`${category.name} cleaning`}
+        serviceName={category.name.toLowerCase()}
       />
     </>
   );

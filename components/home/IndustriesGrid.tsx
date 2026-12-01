@@ -43,18 +43,15 @@ function IndustryTile({ industry, sizes, priority = false }: { industry: Industr
   );
 }
 
-/** Wide screens: 5 tiles in the first row, 3 wider tiles in the second. */
+/** Wide screens: two rows of three tiles. */
 function IndustriesWideGrid() {
   return (
-    <ul className="hidden grid-cols-15 gap-4 lg:grid xl:gap-5">
-      {industries.map((ind, i) => (
-        <li
-          key={ind.name}
-          className={`reveal h-56 xl:h-64 ${i < 5 ? "col-span-3" : "col-span-5"}`}
-        >
+    <ul className="hidden grid-cols-3 gap-4 lg:grid xl:gap-5">
+      {industries.map((ind) => (
+        <li key={ind.name} className="reveal h-56 xl:h-64">
           <IndustryTile
             industry={ind}
-            sizes={i < 5 ? "(min-width: 1440px) 280px, 20vw" : "(min-width: 1440px) 470px, 33vw"}
+            sizes="(min-width: 1440px) 470px, 33vw"
           />
         </li>
       ))}

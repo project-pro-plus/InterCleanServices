@@ -11,8 +11,9 @@ export function localBusinessSchema() {
 
   return {
     "@context": "https://schema.org",
-    "@type": "HouseCleaning",
+    "@type": "ProfessionalService",
     additionalType: "https://schema.org/LocalBusiness",
+    knowsAbout: ["Commercial carpet cleaning", "Sofa and upholstery cleaning", "Curtain cleaning", "Blind cleaning"],
     "@id": `${siteUrl()}/#business`,
     name: site.name,
     legalName: site.legalName,
@@ -30,7 +31,7 @@ export function localBusinessSchema() {
     ...(sameAs.length ? { sameAs } : {}),
     hasOfferCatalog: {
       "@type": "OfferCatalog",
-      name: "Cleaning services",
+      name: "Non-janitorial cleaning services for corporate clients",
       itemListElement: serviceCategories.map((c) => ({
         "@type": "OfferCatalog",
         name: c.name,

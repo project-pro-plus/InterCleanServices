@@ -71,7 +71,7 @@ export async function submitContact(_prev: ContactState, formData: FormData): Pr
     company: data.company ?? "",
     area: data.area,
     serviceName: service?.name ?? "Other / not sure",
-    serviceGroup: service?.category.group ?? "",
+    serviceGroup: service?.category.name ?? "",
     quantity: data.quantity ?? "",
     preferredDate: data.preferredDate ? formatIsoDay(data.preferredDate) : "",
     message: data.message ?? "",

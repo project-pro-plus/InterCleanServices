@@ -17,8 +17,12 @@ export function CategoryCard({ category, headingLevel = "h3" }: { category: Serv
           sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
           className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-105"
         />
-        <span className="absolute top-4 left-4 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold tracking-wider text-navy uppercase">
-          {category.group}
+        <span
+          className={`absolute top-4 left-4 rounded-full px-3 py-1 text-xs font-semibold tracking-wider uppercase ${
+            category.featured ? "bg-aqua-700 text-white" : "bg-white/95 text-navy"
+          }`}
+        >
+          {category.featured ? "Core service" : "Corporate"}
         </span>
       </div>
       <div className="flex flex-1 flex-col p-6">

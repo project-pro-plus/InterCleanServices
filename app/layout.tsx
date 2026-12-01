@@ -21,7 +21,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
   title: {
-    default: `${site.name} | Office, Sofa, Carpet & Deep Cleaning in Sri Lanka`,
+    default: `${site.name} | Corporate Carpet Cleaning Specialists in Sri Lanka`,
     template: `%s | ${site.name}`,
   },
   description: site.description,

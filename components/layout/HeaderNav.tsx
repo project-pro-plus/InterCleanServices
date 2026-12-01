@@ -15,7 +15,8 @@ import { Logo } from "./Logo";
 
 export interface NavCategory {
   name: string;
-  group: string;
+  /** The core service: middle column on desktop, first in the mobile menu. */
+  featured?: boolean;
   href: string;
   services: { name: string; href: string }[];
 }
@@ -53,6 +54,9 @@ export function HeaderNav({ nav, categories, phoneDisplay, telHref }: Props) {
   );
   // After scrolling, the bar floats with a small gap and rounded corners (not while the mobile menu is open).
   const floating = scrolled && !menuOpen;
+
+  // Mobile menu lists the core service (carpet) first.
+  const mobileCategories = [...categories.filter((c) => c.featured), ...categories.filter((c) => !c.featured)];
 
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname?.startsWith(href);
@@ -182,20 +186,18 @@ export function HeaderNav({ nav, categories, phoneDisplay, telHref }: Props) {
                     <div
                       id={dropdownId}
                       hidden={!servicesOpen}
-                      className="absolute top-full left-1/2 w-[min(64rem,calc(100vw-2rem))] -translate-x-1/2 pt-3"
+                      className="absolute top-full left-1/2 w-[min(48rem,calc(100vw-2rem))] -translate-x-1/2 pt-3"
                     >
-                      <div className="grid grid-cols-5 gap-2 rounded-2xl border border-line bg-white p-4 shadow-lift">
+                      <div className="grid grid-cols-3 gap-2 rounded-2xl border border-line bg-white p-4 shadow-lift">
                         {categories.map((cat) => (
+                          // The whole card opens the category (stretched link); sub-services sit above it and open their own section.
                           <div
                             key={cat.href}
-                            className="rounded-xl p-3 hover:bg-light"
+                            className="group/cat relative cursor-pointer rounded-xl p-3 hover:bg-light"
                           >
-                            <span className="mb-1 block text-[0.7rem] font-semibold tracking-widest text-aqua-700 uppercase">
-                              {cat.group}
-                            </span>
                             <Link
                               href={cat.href}
-                              className="mb-2 block font-heading text-[0.95rem] leading-snug font-semibold text-navy hover:text-aqua-700"
+                              className="mb-2 block font-heading text-[0.95rem] leading-snug font-semibold text-navy group-hover/cat:text-aqua-700 after:absolute after:inset-0 after:rounded-xl after:content-[''] focus-visible:outline-none focus-visible:after:[outline:3px_solid_var(--color-aqua-700)] focus-visible:after:[outline-offset:-3px]"
                             >
                               {cat.name}
                             </Link>
@@ -204,7 +206,7 @@ export function HeaderNav({ nav, categories, phoneDisplay, telHref }: Props) {
                                 <li key={s.href}>
                                   <Link
                                     href={s.href}
-                                    className="block py-0.5 text-sm text-muted hover:text-navy hover:underline"
+                                    className="relative z-10 block py-0.5 text-sm text-muted hover:text-navy hover:underline"
                                   >
                                     {s.name}
                                   </Link>
@@ -296,14 +298,11 @@ export function HeaderNav({ nav, categories, phoneDisplay, telHref }: Props) {
                     </button>
                   </div>
                   <div hidden={!mobileServicesOpen} className="space-y-4 pb-4">
-                    {categories.map((cat) => (
-                      <div key={cat.href} className="rounded-xl bg-light p-4">
-                        <span className="text-[0.7rem] font-semibold tracking-widest text-aqua-700 uppercase">
-                          {cat.group}
-                        </span>
+                    {mobileCategories.map((cat) => (
+                      <div key={cat.href} className="relative rounded-xl bg-light p-4">
                         <Link
                           href={cat.href}
-                          className="mt-1 block font-heading font-semibold text-navy"
+                          className="block font-heading font-semibold text-navy after:absolute after:inset-0 after:rounded-xl after:content-['']"
                         >
                           {cat.name}
                         </Link>
@@ -312,7 +311,7 @@ export function HeaderNav({ nav, categories, phoneDisplay, telHref }: Props) {
                             <li key={s.href}>
                               <Link
                                 href={s.href}
-                                className="block py-2 text-body"
+                                className="relative z-10 block py-2 text-body"
                               >
                                 {s.name}
                               </Link>

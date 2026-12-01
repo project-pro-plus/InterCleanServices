@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Blog - Cleaning Tips and News",
-  description: "Cleaning tips, care guides for sofas, mattresses and carpets, workplace hygiene advice and company news from Inter Clean Services.",
+  description: "Carpet care advice, sofa, curtain and blind care guides, workplace tips and company news from Inter Clean Services.",
   alternates: { canonical: "/blog" },
   openGraph: { title: "Blog | Inter Clean Services", url: "/blog" },
 };

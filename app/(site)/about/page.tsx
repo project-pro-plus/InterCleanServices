@@ -22,7 +22,7 @@ import { Icon } from "@/components/ui/Icon";
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "Over four decades of professional cleaning in Sri Lanka. Registered in 2006 and now entering a new chapter under new ownership, led by CEO Jothiyraj Muthalisamy.",
+    "Over four decades of specialist cleaning in Sri Lanka, now focused on non-janitorial carpet, sofa, curtain and blind cleaning for corporate clients. Registered in 2006 and now entering a new chapter under new ownership, led by CEO Jothiyraj Muthalisamy.",
   alternates: { canonical: "/about" },
   openGraph: { title: "About Inter Clean Services", url: "/about" },
 };
@@ -33,7 +33,7 @@ export default function AboutPage() {
       <PageHero
         eyebrow="About us"
         title="Over 40 years of deep clean, fresh living."
-        description={`${site.legalName} - professional cleaning for businesses and homes across Sri Lanka for over four decades. Based in Colombo 05.`}
+        description={`${site.legalName} - non-janitorial specialist cleaning for corporate clients across Sri Lanka, built on over four decades of experience. Based in Colombo 05.`}
         crumbs={[{ label: "About Us" }]}
       />
 
@@ -119,7 +119,7 @@ export default function AboutPage() {
         <div className="container-site grid gap-12 lg:grid-cols-2">
           <div>
             <p className="eyebrow">Experience</p>
-            <h2 className="text-3xl sm:text-4xl">What our teams do every day</h2>
+            <h2 className="text-3xl sm:text-4xl">What our teams specialise in</h2>
             <ul className="mt-6 space-y-3">
               {experience.map((e) => (
                 <li key={e} className="flex gap-3 text-lg">

@@ -5,9 +5,13 @@ import { Icon } from "@/components/ui/Icon";
 
 /** Server wrapper: passes only the slim navigation data to the client part. */
 export function Header() {
-  const categories: NavCategory[] = serviceCategories.map((c) => ({
+  // Dropdown order: the core service (carpet) sits in the middle column.
+  const featured = serviceCategories.filter((c) => c.featured);
+  const others = serviceCategories.filter((c) => !c.featured);
+  const ordered = [...others.slice(0, 1), ...featured, ...others.slice(1)];
+  const categories: NavCategory[] = ordered.map((c) => ({
     name: c.name,
-    group: c.group,
+    featured: c.featured,
     href: serviceHref(c.slug),
     services: c.services.map((s) => ({ name: s.name, href: serviceHref(c.slug, s.slug) })),
   }));

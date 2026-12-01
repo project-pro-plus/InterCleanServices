@@ -1,24 +1,24 @@
 export const hero = {
-  title: "Professional cleaning for spaces that matter",
+  title: "Specialist carpet cleaning for corporate spaces",
   description:
-    "From offices, banks and hotels to sofas, mattresses and car seats, Inter Clean Services has delivered deep, reliable cleaning across Sri Lanka for over four decades, with trained teams and modern equipment.",
-  /** Landscape photo for laptops/desktops (1672x941). */
+    "Non-janitorial deep cleaning for offices, banks, hotels and other corporate premises across Sri Lanka. Carpet floors are our specialism, alongside sofa, curtain and blind cleaning, backed by over four decades of experience.",
+  /** Landscape photo for laptops/desktops (1774x887). */
   image: "/images/hero/hero-office-clean.webp",
-  /** Portrait photo for phones and portrait tablets (941x1672). */
+  /** Portrait photo for phones and portrait tablets (768x1376). */
   mobileImage: "/images/hero/hero-office-clean-mobile.webp",
-  imageAlt: "Two cleaners in blue uniforms polishing a marble office lobby floor and cleaning a glass wall",
+  imageAlt: "Technician in a navy uniform deep cleaning an office carpet with a hot-water extraction machine",
 };
 
 // SAMPLE - VERIFY: confirm these claims (vetting, equipment, supervisor checks) are accurate.
 export const whyChooseUs = [
   {
     title: "Trained, vetted teams",
-    text: "Every cleaner is trained in methods, chemical safety and site rules before working on your premises.",
+    text: "Every technician is trained in carpet and fabric care, chemical safety and site rules before working on your premises.",
     icon: "shield",
   },
   {
     title: "Professional equipment",
-    text: "Hot-water extraction machines, floor scrubbers and HEPA vacuums for results ordinary cleaning cannot match.",
+    text: "Hot-water extraction machines, low-moisture carpet systems, HEPA vacuums and air movers for results ordinary cleaning cannot match.",
     icon: "machine",
   },
   {
@@ -27,9 +27,9 @@ export const whyChooseUs = [
     icon: "clock",
   },
   {
-    title: "Island-wide service",
-    text: "We serve homes and businesses across Sri Lanka, with flexible scheduling including after hours and weekends.",
-    icon: "map",
+    title: "No disruption to business",
+    text: "We serve corporate premises island-wide and work after hours or on weekends, so carpets are dry before your team returns.",
+    icon: "calendar",
   },
   {
     title: "Clear, fixed quotes",
@@ -48,11 +48,26 @@ export const industries = [
   { name: "Banks", icon: "bank", image: "/images/industries/banks.png" },
   { name: "Hotels", icon: "hotel", image: "/images/industries/hotels.png" },
   { name: "Schools", icon: "school", image: "/images/industries/schools.png" },
-  { name: "Hospitals", icon: "hospital", image: "/images/industries/hospitals-clinics.png" },
-  { name: "Apartment complexes", icon: "apartment", image: "/images/industries/apartment-complexes.png" },
-  { name: "Homeowners and renters", icon: "home", image: "/images/industries/homeowners-renters.jpg" },
+  { name: "Hospitals and clinics", icon: "hospital", image: "/images/industries/hospitals-clinics.png" },
   { name: "Retail and showrooms", icon: "store", image: "/images/industries/retail-showrooms.png" },
 ] as const;
 
 export type IndustryIcon = (typeof industries)[number]["icon"];
 export type BenefitIcon = (typeof whyChooseUs)[number]["icon"];
+
+/** Home page section that puts the core service, carpet cleaning, up front. */
+// SAMPLE - VERIFY: confirm methods and scheduling claims.
+export const carpetFocus = {
+  eyebrow: "Our core service",
+  title: "Carpet floors are what we do best",
+  text: "Commercial carpet is one of the biggest investments in a workplace. Regular professional cleaning removes the grit that wears fibres down, keeps colours bright and helps carpets last for years longer.",
+  points: [
+    "Fitted (wall-to-wall) carpets and carpet tiles",
+    "Hot-water extraction and low-moisture cleaning",
+    "Traffic-lane, stain and spot treatment",
+    "Scheduled maintenance programmes for busy floors",
+    "After-hours and weekend work, dry by the next morning",
+  ],
+  image: "/images/gallery/office-1-after.jpg",
+  imageAlt: "Clean carpeted open-plan office floor after professional carpet cleaning",
+};

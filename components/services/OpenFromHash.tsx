@@ -4,7 +4,7 @@ import { useEffect } from "react";
 
 /**
  * Opens the <details> element whose id matches the URL hash (e.g. links from
- * the header dropdown such as /services/sofa-mattress#mattress-cleaning).
+ * the header dropdown such as /services/sofa-cleaning#leather-sofa-cleaning).
  * Without JavaScript the accordion still works; it just starts closed.
  */
 export function OpenFromHash() {

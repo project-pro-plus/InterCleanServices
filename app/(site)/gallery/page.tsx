@@ -6,7 +6,7 @@ import { GalleryGrid } from "@/components/gallery/GalleryGrid";
 
 export const metadata: Metadata = {
   title: "Before and After Gallery",
-  description: "See before-and-after results of our sofa, carpet, office and mattress cleaning. Drag the slider to compare.",
+  description: "See before-and-after results of our corporate carpet and sofa cleaning. Drag the slider to compare.",
   alternates: { canonical: "/gallery" },
   openGraph: { title: "Before and After Gallery | Inter Clean Services", url: "/gallery" },
 };
@@ -17,7 +17,7 @@ export default function GalleryPage() {
       <PageHero
         eyebrow="Our work"
         title="Before and after gallery"
-        description="Drag the handle (or use the arrow keys) to compare each space before and after cleaning."
+        description="Drag the handle (or use the arrow keys) to compare carpets and sofas before and after cleaning."
         crumbs={[{ label: "Gallery" }]}
       />
       <section className="section">

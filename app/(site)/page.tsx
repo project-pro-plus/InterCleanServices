@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { getImageProps } from "next/image";
+import Image, { getImageProps } from "next/image";
 import Link from "next/link";
-import { hero, whyChooseUs } from "@/content/home";
-import { serviceCategories } from "@/content/services";
+import { carpetFocus, hero, whyChooseUs } from "@/content/home";
+import { SERVICE_TYPE, quoteHref, serviceCategories, serviceHref } from "@/content/services";
 import { galleryItems } from "@/content/gallery";
 import { site } from "@/content/site";
 import { getLatestPosts } from "@/lib/posts";
@@ -20,7 +20,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: {
-    absolute: `${site.name} | Office, Sofa, Carpet & Deep Cleaning in Sri Lanka`,
+    absolute: `${site.name} | Corporate Carpet Cleaning Specialists in Sri Lanka`,
   },
   alternates: { canonical: "/" },
 };
@@ -30,14 +30,14 @@ const heroImageBase = { alt: "", sizes: "100vw", quality: 75 } as const;
 const heroDesktop = getImageProps({
   ...heroImageBase,
   src: imageUrl(hero.image),
-  width: 1672,
-  height: 941,
+  width: 1774,
+  height: 887,
 }).props;
 const heroMobile = getImageProps({
   ...heroImageBase,
   src: imageUrl(hero.mobileImage),
-  width: 941,
-  height: 1672,
+  width: 768,
+  height: 1376,
   fetchPriority: "high",
   loading: "eager",
 }).props;
@@ -88,8 +88,8 @@ export default async function HomePage() {
             </div>
             <ul className="hero-points flex flex-col gap-2 text-sm sm:flex-row sm:flex-wrap sm:gap-x-6 text-[#E1ECF3]">
               {[
-                "Trained, uniformed teams",
-                "Island-wide service",
+                SERVICE_TYPE,
+                "Corporate clients island-wide",
                 "Reply within 2 hours",
               ].map((t) => (
                 <li key={t} className="flex items-center gap-2">
@@ -110,16 +110,17 @@ export default async function HomePage() {
         <div className="container-site">
           <div className="mb-12 flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
             <div className="max-w-2xl">
-              <p className="eyebrow">What we do</p>
+              <p className="eyebrow">{SERVICE_TYPE}</p>
               <h2
                 id="services-heading"
                 className="text-3xl leading-tight sm:text-4xl"
               >
-                Cleaning services for businesses and homes
+                Specialist cleaning for corporate premises
               </h2>
               <p className="mt-4 text-lg text-muted">
-                Five specialist service areas, each delivered by trained
-                technicians with professional equipment.
+                Carpet cleaning is our core service, supported by sofa, curtain
+                and blind cleaning, each delivered on-site by trained technicians
+                with professional equipment.
               </p>
             </div>
             <Link href="/services" className="btn-outline shrink-0">
@@ -134,8 +135,46 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* Carpet focus */}
+      <section className="section bg-light" aria-labelledby="carpet-heading">
+        <div className="container-site grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-3xl shadow-lift">
+            <Image
+              src={imageUrl(carpetFocus.image)}
+              alt={carpetFocus.imageAlt}
+              fill
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="object-cover"
+            />
+          </div>
+          <div>
+            <p className="eyebrow">{carpetFocus.eyebrow}</p>
+            <h2 id="carpet-heading" className="text-3xl leading-tight sm:text-4xl">
+              {carpetFocus.title}
+            </h2>
+            <p className="mt-4 text-lg text-muted">{carpetFocus.text}</p>
+            <ul className="mt-6 space-y-3">
+              {carpetFocus.points.map((p) => (
+                <li key={p} className="flex gap-3">
+                  <Icon name="check-circle" className="mt-0.5 size-5 shrink-0 text-green-600" />
+                  <span>{p}</span>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href={serviceHref("carpet-cleaning")} className="btn-primary grow sm:grow-0">
+                Carpet cleaning services <Icon name="arrow-right" />
+              </Link>
+              <Link href={quoteHref("carpet-cleaning")} className="btn-outline grow sm:grow-0">
+                Get a carpet quote
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Why choose us */}
-      <section className="section bg-light" aria-labelledby="why-heading">
+      <section className="section" aria-labelledby="why-heading">
         <div className="container-site">
           <div className="mx-auto mb-12 max-w-2xl text-center">
             <p className="eyebrow">Why choose us</p>
@@ -160,7 +199,7 @@ export default async function HomePage() {
       </section>
 
       {/* Industries */}
-      <section className="section" aria-labelledby="industries-heading">
+      <section className="section bg-light" aria-labelledby="industries-heading">
         <div className="container-site">
           <div className="mx-auto mb-12 max-w-2xl text-center">
             <p className="eyebrow">Industries we serve</p>
@@ -168,11 +207,11 @@ export default async function HomePage() {
               id="industries-heading"
               className="text-3xl leading-tight sm:text-4xl"
             >
-              Trusted by organisations and households
+              Trusted by organisations across Sri Lanka
             </h2>
             <p className="mt-4 text-lg text-muted">
-              Cleaning programmes designed around the hygiene standards and
-              schedules of each sector.
+              Carpet and soft-furnishing care planned around the standards and
+              operating hours of each sector.
             </p>
           </div>
           <IndustriesGrid />
@@ -226,7 +265,7 @@ export default async function HomePage() {
         <div className="container-site">
           <div className="mb-12 flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
             <div className="max-w-2xl">
-              <p className="eyebrow">Cleaning tips and news</p>
+              <p className="eyebrow">Carpet care tips and news</p>
               <h2
                 id="blog-heading"
                 className="text-3xl leading-tight sm:text-4xl"

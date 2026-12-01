@@ -15,7 +15,7 @@ export async function BlogList({ page }: { page: number }) {
       <PageHero
         eyebrow="Blog"
         title="Cleaning tips, guides and news"
-        description="Practical advice for cleaner homes and healthier workplaces from the Inter Clean Services team."
+        description="Practical carpet and soft-furnishing care advice for fresher, healthier workplaces from the Inter Clean Services team."
         crumbs={page > 1 ? [{ label: "Blog", href: "/blog" }, { label: `Page ${page}` }] : [{ label: "Blog" }]}
       />
       <section className="section">
