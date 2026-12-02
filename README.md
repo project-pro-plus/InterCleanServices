@@ -1,7 +1,7 @@
 # Inter Clean Services - website and blog admin
 (Redeploy-edit)
 
-Website for **Inter Clean Services (Pvt) Ltd.** (interclean.lk): *Deep Clean. Fresh Living.*
+Website for **Inter Clean Services (Pvt) Ltd.** (interclean.lk): *Excellence in Every Clean*
 
 Built with Next.js 16 (App Router, TypeScript, React Server Components), Tailwind CSS 4,
 MongoDB Atlas (Mongoose), Zod, Nodemailer, bcrypt (bcryptjs) and jose.

@@ -11,7 +11,7 @@ export const site = {
   name: "Inter Clean Services",
   legalName: "Inter Clean Services (Pvt) Ltd.",
   shortName: "ICS",
-  tagline: "Deep Clean. Fresh Living.",
+  tagline: "Excellence in Every Clean",
   description:
     "Non-janitorial specialist cleaning for corporate clients across Sri Lanka: carpet deep cleaning first, plus sofa, curtain and blind cleaning. Trained technicians, professional equipment and fast quotes.",
   domain: "interclean.lk",
