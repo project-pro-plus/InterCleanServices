@@ -122,7 +122,7 @@
     margin-bottom: clamp(1.125rem, 3svh, 1.5rem);
   }
   .hero-title {
-    font-size: clamp(1.75rem, min(8.2vw, 6.4svh), 4rem);
+    font-size: clamp(1.6rem, min(7vw, 5.0svh), 3.00rem);
     line-height: 1.1;
   }
   .hero-lead {

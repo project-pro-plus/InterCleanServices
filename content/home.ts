@@ -1,5 +1,5 @@
 export const hero = {
-  title: "Professional Carpet & Upholstery Cleaning, Deep Cleaning",
+  title: "Professional Carpet & Upholstery Cleaning, Deep Cleaning. Trusted for Over Four Decades",
   description:
     "Professional carpet and upholstery deep cleaning for offices, banks, hotels and other corporate premises across Sri Lanka, using internationally certified chemicals. Non-janitorial specialists in carpets, sofas, curtains and blinds, trusted for over four decades.",
   /** Landscape photo for laptops/desktops (1774x887). */
