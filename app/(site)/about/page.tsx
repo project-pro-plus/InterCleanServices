@@ -18,6 +18,7 @@ import { PageHero } from "@/components/ui/PageHero";
 import { CtaBand } from "@/components/ui/CtaBand";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Icon } from "@/components/ui/Icon";
+import { positioning } from "@/content/chemicals";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -35,7 +36,15 @@ export default function AboutPage() {
         title="Over 40 years of deep clean, fresh living."
         description={`${site.legalName} - non-janitorial specialist cleaning for corporate clients across Sri Lanka, built on over four decades of experience. Based in Colombo 05.`}
         crumbs={[{ label: "About Us" }]}
-      />
+      >
+        <ul aria-label="What we are" className="flex flex-col gap-2 font-heading font-semibold sm:flex-row sm:flex-wrap sm:gap-x-6">
+          {positioning.map((p) => (
+            <li key={p} className="flex items-center gap-2">
+              <Icon name="check-circle" className="size-5 shrink-0 text-aqua" /> {p}
+            </li>
+          ))}
+        </ul>
+      </PageHero>
 
       {/* Story */}
       <section className="section">

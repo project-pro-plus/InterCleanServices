@@ -55,7 +55,7 @@ app/                         Pages and routes (Next.js App Router)
   icsadm/                    Blog admin (internal folder - only reachable through ADMIN_PATH)
     actions.ts               Login, logout, forgot/change password, save/delete post
   layout.tsx  globals.css    Root layout, fonts, design tokens
-  not-found.tsx  sitemap.ts  robots.ts  icon.svg  apple-icon.png
+  not-found.tsx  sitemap.ts  robots.ts  icon.png  apple-icon.png
 components/                  UI components (layout, services, gallery, blog, contact, admin)
 content/                     Editable site data (company details, services, gallery, about, blog)
 lib/                         Server-only code (database, auth, e-mail, rate limits, sanitising)
@@ -301,7 +301,7 @@ On your own server make sure the reverse proxy sets `X-Forwarded-For` and
 | Blog categories | `content/blog.ts` |
 | Privacy Policy / Terms text | `app/(site)/privacy-policy/page.tsx`, `app/(site)/terms-of-service/page.tsx` |
 | Colours and fonts | `app/globals.css` (`@theme`) and `app/layout.tsx` |
-| Logo | `public/brand/*.svg`, `app/icon.svg`, `components/layout/Logo.tsx` |
+| Logo | `public/brand/*.png`, `app/icon.png` (favicon), `app/apple-icon.png`, `components/layout/Logo.tsx` |
 
 **Images.** The current images are original placeholder illustrations (see `IMAGE-LICENCES.md`).
 Replace them with real photos using the **same file names** - no code changes needed. Use WebP

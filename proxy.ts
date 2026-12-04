@@ -101,6 +101,6 @@ function withAdminHeaders(response: NextResponse) {
 export const config = {
   matcher: [
     // Everything except static assets and image optimisation
-    "/((?!_next/static|_next/image|images/|brand/|favicon.ico|icon.svg|apple-icon.png|robots.txt|sitemap.xml).*)",
+    "/((?!_next/static|_next/image|images/|brand/|favicon.ico|icon.png|apple-icon.png|robots.txt|sitemap.xml).*)",
   ],
 };

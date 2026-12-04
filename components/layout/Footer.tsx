@@ -11,12 +11,14 @@ export function Footer() {
     <footer className="bg-navy-900 text-[#DCE7EF]">
       <div className="container-site grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-12">
         <div className="lg:col-span-4">
-          <Logo variant="white" />
+          {/* The logo artwork is navy and green, so it sits on a white card. */}
+          <span className="inline-block rounded-2xl bg-white px-5 py-4">
+            <Logo className="h-auto w-44" sizes="176px" />
+          </span>
           <p className="mt-5 max-w-sm leading-relaxed">
             {site.legalName} provides non-janitorial specialist cleaning for corporate clients across Sri Lanka: carpet
             floors, sofas, curtains and blinds.
           </p>
-          <p className="mt-3 font-heading font-semibold text-aqua-300">{site.tagline}</p>
           <SocialLinks className="mt-6" variant="dark" />
         </div>
 

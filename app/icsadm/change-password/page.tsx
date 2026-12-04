@@ -18,7 +18,7 @@ export default async function ChangePasswordPage() {
       <main className="flex min-h-dvh items-center justify-center px-4 py-12">
         <div className="w-full max-w-md">
           <div className="mb-8 flex justify-center">
-            <Logo />
+            <Logo className="h-auto w-52" sizes="208px" />
           </div>
           <div className="card p-8">
             <h1 className="mb-2 text-2xl">Choose a new password</h1>

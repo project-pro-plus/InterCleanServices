@@ -1,7 +1,7 @@
 export const hero = {
-  title: "Specialist carpet cleaning for corporate spaces",
+  title: "Professional Carpet & Upholstery Cleaning, Deep Cleaning",
   description:
-    "Non-janitorial deep cleaning for offices, banks, hotels and other corporate premises across Sri Lanka. Carpet floors are our specialism, alongside sofa, curtain and blind cleaning, backed by over four decades of experience.",
+    "Professional carpet and upholstery deep cleaning for offices, banks, hotels and other corporate premises across Sri Lanka, using internationally certified chemicals. Non-janitorial specialists in carpets, sofas, curtains and blinds, trusted for over four decades.",
   /** Landscape photo for laptops/desktops (1774x887). */
   image: "/images/hero/hero-office-clean.webp",
   /** Portrait photo for phones and portrait tablets (768x1376). */

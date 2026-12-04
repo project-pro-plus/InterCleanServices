@@ -8,7 +8,7 @@
  *
  *   npm run images:placeholders
  */
-import { mkdir, writeFile, copyFile } from "node:fs/promises";
+import { mkdir, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import sharp from "sharp";
@@ -583,11 +583,6 @@ async function main() {
     console.log("  ✓", path.relative(ROOT, file));
   }
 
-  // Apple touch icon from the favicon
-  const icon = path.join(ROOT, "app", "icon.svg");
-  await sharp(icon, { density: 400 }).resize(180, 180).png().toFile(path.join(ROOT, "app", "apple-icon.png"));
-  await copyFile(icon, path.join(ROOT, "public", "brand", "favicon.svg"));
-  console.log("  ✓ app/apple-icon.png, public/brand/favicon.svg");
   console.log("Done.");
 }
 

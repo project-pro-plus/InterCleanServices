@@ -20,7 +20,7 @@ export function localBusinessSchema() {
     slogan: site.tagline,
     description: site.description,
     url: siteUrl(),
-    logo: absoluteUrl("/brand/logo-full.svg"),
+    logo: absoluteUrl("/brand/logo-full.png"),
     image: absoluteUrl("/images/og-default.jpg"),
     telephone: site.phoneE164,
     email: site.email,

@@ -13,6 +13,8 @@ import { CategoryCard } from "@/components/services/CategoryCard";
 import { PostCard } from "@/components/blog/PostCard";
 import { BeforeAfterSlider } from "@/components/gallery/BeforeAfterSlider";
 import { IndustriesGrid } from "@/components/home/IndustriesGrid";
+import { CertifiedChemicals } from "@/components/ui/CertifiedChemicals";
+import { positioning } from "@/content/chemicals";
 
 // Rendered on each request: blog posts come from MongoDB and must show as
 // soon as they are published.
@@ -87,11 +89,7 @@ export default async function HomePage() {
               </Link>
             </div>
             <ul className="hero-points flex flex-col gap-2 text-sm sm:flex-row sm:flex-wrap sm:gap-x-6 text-[#E1ECF3]">
-              {[
-                SERVICE_TYPE,
-                "Corporate clients island-wide",
-                "Reply within 2 hours",
-              ].map((t) => (
+              {positioning.map((t) => (
                 <li key={t} className="flex items-center gap-2">
                   <Icon
                     name="check-circle"
@@ -172,6 +170,9 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Certified chemicals */}
+      <CertifiedChemicals />
 
       {/* Why choose us */}
       <section className="section" aria-labelledby="why-heading">

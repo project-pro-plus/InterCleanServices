@@ -61,7 +61,7 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
     url,
     author: { "@type": "Organization", name: site.name, url: absoluteUrl("/") },
-    publisher: { "@type": "Organization", name: site.name, logo: { "@type": "ImageObject", url: absoluteUrl("/brand/logo-full.svg") } },
+    publisher: { "@type": "Organization", name: site.name, logo: { "@type": "ImageObject", url: absoluteUrl("/brand/logo-full.png") } },
   };
 
   return (

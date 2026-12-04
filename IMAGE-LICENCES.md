@@ -23,7 +23,7 @@ royalty-free stock photos. Keep the same file names and no code changes are need
 | `public/images/about/about_2.jpg` | About - equipment section image (clean office reception) | Supplied by Inter Clean Services | VERIFY: confirm you own or have a licence for this photo |
 | `public/images/certificates/certificate-placeholder-*.svg` | Certificate logos | Original artwork, labelled "placeholder" | Must be replaced with real certificate logos |
 | `public/images/og-default.jpg` | Social sharing image | Original artwork (generated) | OK to keep |
-| `public/brand/logo-full.svg`, `logo-white.svg`, `favicon.svg`, `app/icon.svg`, `app/apple-icon.png` | Logo | Original logo designed for Inter Clean Services | Final (owned by the company) |
+| `public/brand/logo-full.png`, `app/icon.png`, `app/apple-icon.png` | Logo (used everywhere) and favicon (the house mark from the same artwork) | Supplied by Inter Clean Services | Final (owned by the company) |
 
 ## When you add stock photos
 
