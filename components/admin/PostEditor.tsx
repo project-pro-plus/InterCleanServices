@@ -253,36 +253,54 @@ export function PostEditor({ base, post, categories, images, saved }: Props) {
           <fieldset className="card p-6">
             <legend className="sr-only">Featured image</legend>
             <p className="field-label" aria-hidden="true">Featured image</p>
-            <label htmlFor="pe-upload" className="mb-1 block text-sm font-semibold text-navy">
-              Upload a new image
-            </label>
-            {/* No `name`, so the file is never sent again when the post is saved. */}
-            <input
-              id="pe-upload"
-              type="file"
-              accept="image/jpeg,image/png,image/webp,image/avif"
-              disabled={uploading}
-              onChange={(e) => {
-                const file = e.target.files?.[0];
-                e.target.value = "";
-                if (file) upload(file);
-              }}
-              className="block w-full text-sm"
-            />
-            <p className="mt-1 mb-3 text-xs text-muted" role="status">
-              {uploading ? "Uploading..." : "JPG, PNG, WebP or AVIF, up to 4 MB. Cropped to 16:9."}
-            </p>
+            {/* The invisible file input covers the whole box, so both clicking and dropping a file work. */}
+            <div
+              className={`relative flex flex-col items-center gap-2 rounded-xl border-2 border-dashed border-aqua-700 bg-light px-4 py-6 text-center transition-colors focus-within:ring-2 focus-within:ring-aqua ${
+                uploading ? "opacity-70" : "hover:bg-aqua-100"
+              }`}
+            >
+              <Icon name="upload" className="size-8 text-aqua-700" />
+              <span className="btn-navy" aria-hidden="true">
+                {uploading ? "Uploading..." : "Upload image"}
+              </span>
+              <p className="text-sm text-navy" role="status">
+                {uploading ? "Please wait." : "or drag and drop it here"}
+              </p>
+              <p id="pe-upload-hint" className="text-xs text-muted">
+                JPG, PNG, WebP or AVIF, up to 4 MB. Cropped to 16:9.
+              </p>
+              {/* No `name`, so the file is never sent again when the post is saved. */}
+              <input
+                type="file"
+                aria-label="Upload image"
+                aria-describedby="pe-upload-hint"
+                accept="image/jpeg,image/png,image/webp,image/avif"
+                disabled={uploading}
+                onChange={(e) => {
+                  const file = e.target.files?.[0];
+                  e.target.value = "";
+                  if (file) upload(file);
+                }}
+                className="absolute inset-0 size-full cursor-pointer opacity-0 disabled:cursor-wait"
+              />
+            </div>
             {uploadError && (
-              <p role="alert" className="field-error mb-3">
+              <p role="alert" className="field-error">
                 {uploadError}
               </p>
             )}
-            <div className="grid max-h-[420px] grid-cols-2 gap-3 overflow-y-auto pr-1">
+            <p className="mt-5 mb-2 text-sm font-semibold text-navy">Or choose an existing image</p>
+            <div className="grid max-h-[420px] grid-cols-2 gap-3 overflow-y-auto p-1">
               {choices.map((img) => (
                 <label key={img.src} className={`cursor-pointer overflow-hidden rounded-xl border-2 ${image === img.src ? "border-navy ring-2 ring-aqua" : "border-line"}`}>
                   <input type="radio" name="featuredImage" value={img.src} checked={image === img.src} onChange={() => setImage(img.src)} className="sr-only" />
                   <span className="relative block aspect-[16/9] bg-light">
                     <Image src={img.src} alt="" fill sizes="160px" className="object-cover" />
+                    {image === img.src && (
+                      <span className="absolute top-1 right-1 flex size-6 items-center justify-center rounded-full bg-navy text-white" aria-hidden="true">
+                        <Icon name="check" className="size-4" />
+                      </span>
+                    )}
                   </span>
                   <span className="block truncate px-2 py-1 text-xs font-medium">{img.label}</span>
                 </label>
