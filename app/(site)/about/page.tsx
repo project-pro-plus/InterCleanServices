@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   description:
     "Over four decades of specialist cleaning in Sri Lanka, now focused on non-janitorial carpet, sofa, curtain and blind cleaning for corporate clients. Registered in 2006 and now entering a new chapter under new ownership, led by CEO Jothiyraj Muthalisamy.",
   alternates: { canonical: "/about" },
-  openGraph: { title: "About Inter Clean Services", url: "/about" },
+  openGraph: { title: "About Inter-Clean Services", url: "/about" },
 };
 
 export default function AboutPage() {

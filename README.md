@@ -1,7 +1,7 @@
-# Inter Clean Services - website and blog admin
+# Inter-Clean Services - website and blog admin
 (Redeploy_edit)
 
-Website for **Inter Clean Services (Pvt) Ltd.** (interclean.lk): *Excellence in Every Clean*
+Website for **Inter-Clean Services (Pvt) Ltd.** (interclean.lk): *Excellence in Every Clean*
 
 Built with Next.js 16 (App Router, TypeScript, React Server Components), Tailwind CSS 4,
 MongoDB Atlas (Mongoose), Zod, Nodemailer, bcrypt (bcryptjs) and jose.
@@ -356,14 +356,14 @@ These were written as realistic sample content for a mid-sized company. Each is 
 | 7 | Types of work the team has done (experience list) | `content/about.ts` (`experience`) |
 | 8 | Equipment owned (extraction machines, low-moisture carpet machines, HEPA vacuums, steam cleaners, air movers, spotting kits) | `content/about.ts` (`equipment`) |
 | 9 | Certificates (3 labelled placeholders) | `content/about.ts` (`certifications`) |
-| 10 | Opening hours: Mon-Sat 8:00 AM - 6:00 PM, Sunday by appointment | `content/site.ts` |
+| 10 | Opening hours: Mon-Fri 8:00 AM - 5:00 PM, Sat 8:00 AM - 12:00 PM, Sunday by appointment | `content/site.ts` |
 | 11 | Drying times and cleaning frequencies in FAQs (e.g. "4 to 8 hours drying", "deep clean every 6 to 12 months") and the home page carpet section | `content/services.ts`, `content/home.ts` (`carpetFocus`) |
 | 11a | ~~Service scope~~ confirmed by client: corporate clients only, non-janitorial; carpet floors (main focus), sofas, curtains and blinds; no homes, hard-floor/tile, mattress or car-seat cleaning | `content/services.ts` |
 | 12 | Home page claims "Trained, vetted teams" and "Supervisors inspect our work" | `content/home.ts` |
 
 No testimonials or client names were invented.
 
-The Privacy Policy and Terms of Service have been reviewed and approved by Inter Clean Services.
+The Privacy Policy and Terms of Service have been reviewed and approved by Inter-Clean Services.
 If the policies change, edit `app/(site)/privacy-policy/page.tsx` or
 `app/(site)/terms-of-service/page.tsx` and update the "Last updated" date at the top of the page.
 

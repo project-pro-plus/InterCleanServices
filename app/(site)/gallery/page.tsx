@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   title: "Before and After Gallery",
   description: "See before-and-after results of our corporate carpet and sofa cleaning. Drag the slider to compare.",
   alternates: { canonical: "/gallery" },
-  openGraph: { title: "Before and After Gallery | Inter Clean Services", url: "/gallery" },
+  openGraph: { title: "Before and After Gallery | Inter-Clean Services", url: "/gallery" },
 };
 
 export default function GalleryPage() {

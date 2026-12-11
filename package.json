@@ -2,7 +2,7 @@
   "name": "inter-clean-services",
   "version": "1.0.0",
   "private": true,
-  "description": "Website and blog admin for Inter Clean Services (Pvt) Ltd. - interclean.lk",
+  "description": "Website and blog admin for Inter-Clean Services (Pvt) Ltd. - interclean.lk",
   "engines": {
     "node": ">=20.9.0"
   },

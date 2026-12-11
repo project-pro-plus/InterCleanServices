@@ -1,6 +1,6 @@
 import { site } from "@/content/site";
 
-const BASE_MESSAGE = "Hi Inter Clean Services, I'd like a quote for…";
+const BASE_MESSAGE = "Hi Inter-Clean Services, I'd like a quote for…";
 
 /** Builds a wa.me link with a URL-encoded, pre-filled message. */
 export function whatsappHref(serviceName?: string): string {

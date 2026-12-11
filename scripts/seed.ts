@@ -23,7 +23,7 @@ const posts = [
       "Daily vacuuming only removes surface dust. Here is what builds up deep inside office carpet, how professional hot-water extraction removes it, and how often your floors need it.",
     category: "Carpet Care",
     featuredImage: "/images/blog/carpet-deep-cleaning.webp",
-    seoTitle: "How Professional Office Carpet Cleaning Works | Inter Clean",
+    seoTitle: "How Professional Office Carpet Cleaning Works | Inter-Clean",
     seoDescription: "What vacuuming misses, how hot-water extraction deep cleans commercial carpet step by step, and how often offices in Sri Lanka should book it.",
     publishedAt: daysAgo(2),
     content: `<p>Office carpet looks fine from a distance long after it has stopped being clean. Every day, hundreds of footsteps grind grit, dust, food crumbs and spilled drinks deep into the pile, where no vacuum can reach.</p>
@@ -62,7 +62,7 @@ const posts = [
       "Reception and lounge sofas are the first thing visitors sit on. Here is how often to deep clean them, and simple habits that keep them fresh between professional cleans.",
     category: "Upholstery Care",
     featuredImage: "/images/blog/office-sofa-cleaning.webp",
-    seoTitle: "How Often Should Office Sofas Be Cleaned? | Inter Clean",
+    seoTitle: "How Often Should Office Sofas Be Cleaned? | Inter-Clean",
     seoDescription: "A practical guide to cleaning reception, lobby and lounge sofas in Sri Lanka's climate, plus easy habits to keep fabric and leather seating fresh.",
     publishedAt: daysAgo(9),
     content: `<p>In a corporate building, reception and lounge sofas are used by dozens of people every day. In Sri Lanka's warm, humid climate, sweat, body oils and moisture make dirt cling to the fabric even faster, and visitors notice.</p>

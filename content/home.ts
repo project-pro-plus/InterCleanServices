@@ -2,6 +2,10 @@ export const hero = {
   title: "Professional Carpet & Upholstery Cleaning, Deep Cleaning. Trusted for Over Four Decades",
   description:
     "Professional carpet and upholstery deep cleaning for offices, banks, hotels and other corporate premises across Sri Lanka, using internationally certified chemicals. Non-janitorial specialists in carpets, sofas, curtains and blinds, trusted for over four decades.",
+  /** Shorter heading and description for phones. */
+  mobileTitle: "Professional Carpet & Upholstery Cleaning",
+  mobileDescription:
+    "Professional deep cleaning for corporate premises across Sri Lanka. Specialists in carpets, sofas, curtains and blinds, using internationally certified chemicals. Trusted for over 40 years.",
   /** Landscape photo for laptops/desktops (1774x887). */
   image: "/images/hero/hero-office-clean.webp",
   /** Portrait photo for phones and portrait tablets (768x1376). */
@@ -68,5 +72,5 @@ export const carpetFocus = {
     "After-hours and weekend work, dry by the next morning",
   ],
   image: "/images/about/core-service-section.webp",
-  imageAlt: "Inter Clean technician giving a thumbs up beside a carpet extraction machine on a clean office carpet",
+  imageAlt: "Inter-Clean technician giving a thumbs up beside a carpet extraction machine on a clean office carpet",
 };

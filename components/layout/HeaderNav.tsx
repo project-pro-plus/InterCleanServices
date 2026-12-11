@@ -141,7 +141,7 @@ export function HeaderNav({ nav, categories, phoneDisplay, telHref }: Props) {
           <Link
             href="/"
             className="shrink-0 rounded-lg"
-            aria-label="Inter Clean Services - home"
+            aria-label="Inter-Clean Services - home"
           >
             <Logo priority className="h-14 w-auto lg:h-16" sizes="(min-width: 1024px) 89px, 78px" />
           </Link>

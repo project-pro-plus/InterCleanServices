@@ -495,7 +495,7 @@ function ogImage(w, h) {
       <path d="M16 43q7-7 14 0t14 0" fill="none" stroke="${C.aqua}" stroke-width="4.5" stroke-linecap="round"/>
       <path d="M52 3l2.2 6.3L60.5 11.5l-6.3 2.2L52 20l-2.2-6.3-6.3-2.2 6.3-2.2Z" fill="${C.aqua}"/>
     </g>
-    <text x="320" y="270" font-family="Arial, sans-serif" font-size="74" font-weight="700" fill="#FFFFFF">Inter Clean Services</text>
+    <text x="320" y="270" font-family="Arial, sans-serif" font-size="74" font-weight="700" fill="#FFFFFF">Inter-Clean Services</text>
     <text x="324" y="345" font-family="Arial, sans-serif" font-size="40" font-weight="700" fill="${C.aquaLight}">Excellence in Every Clean</text>
     <text x="324" y="430" font-family="Arial, sans-serif" font-size="28" fill="#DCEAF2">Corporate carpet, sofa, curtain and blind cleaning</text>
     <text x="324" y="472" font-family="Arial, sans-serif" font-size="28" fill="#DCEAF2">Island-wide, Sri Lanka  |  interclean.lk  |  +94 77 594 6040</text>`,

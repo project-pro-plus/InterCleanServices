@@ -8,8 +8,8 @@ export const PLACEHOLDER_PATTERN = /^\[.*\]$/;
 export const isPlaceholder = (value: string) => PLACEHOLDER_PATTERN.test(value.trim());
 
 export const site = {
-  name: "Inter Clean Services",
-  legalName: "Inter Clean Services (Pvt) Ltd.",
+  name: "Inter-Clean Services",
+  legalName: "Inter-Clean Services (Pvt) Ltd.",
   shortName: "ICS",
   tagline: "Excellence in Every Clean",
   description:
@@ -36,12 +36,13 @@ export const site = {
     instagram: "[INSTAGRAM URL]",
     tiktok: "[TIKTOK URL]",
   },
-  // SAMPLE - VERIFY: opening hours shown in the footer, contact page and schema
+  // Opening hours shown in the footer, contact page and schema
   hours: [
-    { days: "Mon - Sat", time: "8:00 AM - 6:00 PM" },
+    { days: "Mon - Fri", time: "8:00 AM - 5:00 PM" },
+    { days: "Saturday", time: "8:00 AM - 12:00 PM" },
     { days: "Sunday", time: "By appointment" },
   ],
-  hoursSchema: ["Mo-Sa 08:00-18:00"],
+  hoursSchema: ["Mo-Fr 08:00-17:00", "Sa 08:00-12:00"],
   responseTime: "We will contact you within 2 hours",
 } as const;
 

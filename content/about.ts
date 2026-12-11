@@ -13,7 +13,7 @@
 export const story = {
   heading: "Over four decades of cleaning, a new chapter ahead",
   paragraphs: [
-    "Inter Clean Services has been helping Sri Lankan organisations keep their premises clean and healthy for over four decades. Registered as a sole proprietorship in 2006, the business is now becoming a limited liability company under new ownership, led by our CEO, Jothiyraj Muthalisamy.",
+    "Inter-Clean Services has been helping Sri Lankan organisations keep their premises clean and healthy for over four decades. Registered as a sole proprietorship in 2006, the business is now becoming a limited liability company under new ownership, led by our CEO, Jothiyraj Muthalisamy.",
     // SAMPLE - VERIFY: investment claims (equipment, training, checklists)
     "The new team kept what customers valued most - reliable people and honest work - and invested in what comes next: modern cleaning equipment, structured staff training, written quality checklists and faster communication. Today we focus on non-janitorial specialist cleaning for corporate clients island-wide - carpet floors first, plus sofas, curtains and blinds - with the same promise: Excellence in Every Clean.",
     // SAMPLE - VERIFY: growth and investment claims
@@ -72,10 +72,10 @@ export const certifications = [
 
 export const storyImage = {
   src: "/images/about/about_1.jpg",
-  alt: "Inter Clean Services cleaning machines and supply trolley in a corporate office lobby",
+  alt: "Inter-Clean Services cleaning machines and supply trolley in a corporate office lobby",
 };
 
 export const equipmentImage = {
   src: "/images/about/about_2.jpg",
-  alt: "Spotless corporate office reception after cleaning by Inter Clean Services",
+  alt: "Spotless corporate office reception after cleaning by Inter-Clean Services",
 };

@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   description:
     "Non-janitorial specialist cleaning for corporate clients across Sri Lanka: carpet deep cleaning and stain removal, plus sofa, curtain and blind cleaning.",
   alternates: { canonical: "/services" },
-  openGraph: { title: "Non-Janitorial Services | Inter Clean Services", url: "/services" },
+  openGraph: { title: "Non-Janitorial Services | Inter-Clean Services", url: "/services" },
 };
 
 export default function ServicesPage() {

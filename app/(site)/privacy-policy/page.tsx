@@ -5,7 +5,7 @@ import { site } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "How Inter Clean Services collects, uses and protects your personal data, in line with Sri Lanka's Personal Data Protection Act.",
+  description: "How Inter-Clean Services (Pvt) Ltd. collects, uses and protects your personal data, in line with Sri Lanka's Personal Data Protection Act.",
   alternates: { canonical: "/privacy-policy" },
 };
 
@@ -13,7 +13,7 @@ export default function PrivacyPolicyPage() {
   return (
     <LegalLayout title="Privacy Policy" updated="27 November 2026">
       <p>
-        This Privacy Policy explains how {site.legalName} (&ldquo;Inter Clean Services&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) collects,
+        This Privacy Policy explains how {site.legalName} (&ldquo;Inter-Clean Services&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) collects,
         uses, shares and protects personal data when you visit {site.domain}, contact us or use our cleaning services. We are
         committed to handling personal data responsibly and in accordance with the Personal Data Protection Act, No. 9 of 2022
         of Sri Lanka (&ldquo;PDPA&rdquo;) and other applicable laws.

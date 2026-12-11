@@ -5,7 +5,7 @@ import { site } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Terms of Service",
-  description: "Terms for using the Inter Clean Services website and booking our cleaning services in Sri Lanka.",
+  description: "Terms for using the Inter-Clean Services (Pvt) Ltd. website and booking our cleaning services in Sri Lanka.",
   alternates: { canonical: "/terms-of-service" },
 };
 
@@ -14,7 +14,7 @@ export default function TermsPage() {
     <LegalLayout title="Terms of Service" updated="1 December 2026">
       <p>
         These Terms of Service (&ldquo;Terms&rdquo;) apply to your use of {site.domain} and to cleaning services provided by{" "}
-        {site.legalName} (&ldquo;Inter Clean Services&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;), a company registered in Sri Lanka.
+        {site.legalName} (&ldquo;Inter-Clean Services&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;), a company registered in Sri Lanka.
         By using our website or booking a service, you agree to these Terms. A signed contract or written quotation for a
         specific job takes priority over these Terms where they differ.
       </p>

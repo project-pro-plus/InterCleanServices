@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: PageProps<"/blog/page/[page]"
   const n = parsePage(page);
   return {
     title: `Blog - Page ${n ?? ""}`,
-    description: "More cleaning tips, guides and news from Inter Clean Services.",
+    description: "More cleaning tips, guides and news from Inter-Clean Services.",
     alternates: { canonical: `/blog/page/${n}` },
   };
 }

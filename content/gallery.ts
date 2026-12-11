@@ -18,7 +18,7 @@ export interface GalleryItem {
   afterAlt: string;
 }
 
-// Real before/after photos of Inter Clean jobs. The first two are also shown on the home page.
+// Real before/after photos of Inter-Clean jobs. The first two are also shown on the home page.
 export const galleryItems: GalleryItem[] = [
   {
     id: "carpet-office-walkway",

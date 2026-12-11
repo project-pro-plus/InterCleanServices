@@ -1,7 +1,7 @@
 /**
  * Single source of truth for services.
  *
- * Inter Clean Services provides NON-JANITORIAL specialist cleaning for
+ * Inter-Clean Services provides NON-JANITORIAL specialist cleaning for
  * CORPORATE clients only: carpet floors (the core service), sofas, curtains
  * and blinds. No homes, janitorial staff, hard-floor/tile, mattress or
  * vehicle cleaning.

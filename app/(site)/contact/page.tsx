@@ -9,9 +9,9 @@ import { ContactForm, type ServiceOptionGroup } from "@/components/contact/Conta
 
 export const metadata: Metadata = {
   title: "Contact Us - Get a Free Quote",
-  description: `Request a free quote for corporate carpet, sofa, curtain or blind cleaning from Inter Clean Services. Call or WhatsApp ${site.phoneDisplay} or e-mail ${site.email}. We reply within 2 hours.`,
+  description: `Request a free quote for corporate carpet, sofa, curtain or blind cleaning from Inter-Clean Services (Pvt) Ltd. Call or WhatsApp ${site.phoneDisplay} or e-mail ${site.email}. We reply within 2 hours.`,
   alternates: { canonical: "/contact" },
-  openGraph: { title: "Contact Inter Clean Services", url: "/contact" },
+  openGraph: { title: "Contact Inter-Clean Services", url: "/contact" },
 };
 
 export default async function ContactPage({ searchParams }: PageProps<"/contact">) {
@@ -70,7 +70,8 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
               <h2 className="flex items-center gap-2 text-lg">
                 <Icon name="map-pin" className="size-5 text-aqua-700" /> Office
               </h2>
-              <p className={`mt-2 ${addressIsPlaceholder ? "italic text-muted" : ""}`}>{site.address.full}</p>
+              <p className="mt-2 font-semibold text-navy">{site.legalName}</p>
+              <p className={`mt-1 ${addressIsPlaceholder ? "italic text-muted" : ""}`}>{site.address.full}</p>
               <p className="mt-1 text-muted">Service area: {site.serviceArea}</p>
               <h2 className="mt-5 flex items-center gap-2 text-lg">
                 <Icon name="clock" className="size-5 text-aqua-700" /> Opening hours

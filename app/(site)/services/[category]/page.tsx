@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: PageProps<"/services/[categor
     description: `${category.summary} Non-janitorial service for corporate clients island-wide in Sri Lanka.`,
     alternates: { canonical: `/services/${category.slug}` },
     openGraph: {
-      title: `${title} | Inter Clean Services`,
+      title: `${title} | Inter-Clean Services`,
       description: category.summary,
       url: `/services/${category.slug}`,
       images: [{ url: category.image, width: 1672, height: 941, alt: category.imageAlt }],

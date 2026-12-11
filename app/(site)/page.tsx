@@ -53,7 +53,7 @@ export default async function HomePage() {
       {/* Hero */}
       {/* Fills the first screen (minus the header) on every device; text and spacing
           scale with the screen height so the buttons are always visible. */}
-      <section className="relative isolate flex min-h-[calc(100svh-4.5rem)] flex-col justify-center overflow-hidden bg-navy portrait:justify-start lg:min-h-[calc(100svh-7.5rem)]">
+      <section className="relative isolate flex min-h-[calc(100svh-4.5rem)] flex-col justify-center overflow-hidden bg-light md:bg-navy portrait:justify-start lg:min-h-[calc(100svh-7.5rem)]">
         <picture>
           <source
             media="(orientation: landscape)"
@@ -68,32 +68,38 @@ export default async function HomePage() {
         </picture>
         <div
           aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-gradient-to-b from-navy-900/90 via-navy-900/70 to-navy-900/30 landscape:bg-gradient-to-r landscape:from-navy-900/90 landscape:via-navy/70 landscape:to-navy/10"
+          className="absolute inset-0 -z-10 bg-gradient-to-b from-light/95 via-light/85 to-light/60 md:from-navy-900/90 md:via-navy-900/70 md:to-navy-900/30 md:landscape:bg-gradient-to-r md:landscape:from-navy-900/90 md:landscape:via-navy/70 md:landscape:to-navy/10"
         />
         <div className="hero-pad container-site">
           <div className="max-w-2xl xl:max-w-3xl">
-            <p className="hero-tag inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-sm font-semibold text-aqua-300 ring-1 ring-white/20">
+            <p className="hero-tag inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-sm font-semibold text-aqua-700 ring-1 ring-line md:bg-white/10 md:text-aqua-300 md:ring-white/20">
               {site.tagline}
             </p>
-            <h1 className="hero-title text-white">{hero.title}</h1>
-            <p className="hero-lead text-[#E1ECF3]">{hero.description}</p>
+            <h1 className="hero-title text-navy-900 md:text-white">
+              <span className="md:hidden">{hero.mobileTitle}</span>
+              <span className="hidden md:inline">{hero.title}</span>
+            </h1>
+            <p className="hero-lead text-body md:text-[#E1ECF3]">
+              <span className="md:hidden">{hero.mobileDescription}</span>
+              <span className="hidden md:inline">{hero.description}</span>
+            </p>
             <div className="hero-actions flex flex-wrap gap-3">
               <Link href="/contact" className="btn-primary grow sm:grow-0">
                 Contact Us <Icon name="arrow-right" />
               </Link>
               <Link
                 href="/services"
-                className="btn-outline-light grow sm:grow-0"
+                className="btn-outline grow sm:grow-0 md:border-white md:text-white md:hover:bg-white md:hover:text-navy"
               >
                 Our Services
               </Link>
             </div>
-            <ul className="hero-points flex flex-col gap-2 text-sm sm:flex-row sm:flex-wrap sm:gap-x-6 text-[#E1ECF3]">
+            <ul className="hero-points flex flex-col gap-2 text-sm sm:flex-row sm:flex-wrap sm:gap-x-6 text-body md:text-[#E1ECF3]">
               {positioning.map((t) => (
                 <li key={t} className="flex items-center gap-2">
                   <Icon
                     name="check-circle"
-                    className="size-5 shrink-0 text-aqua"
+                    className="size-5 shrink-0 text-aqua-700 md:text-aqua"
                   />{" "}
                   {t}
                 </li>

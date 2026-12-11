@@ -22,7 +22,7 @@ function layout(title: string, bodyHtml: string): string {
     <tr><td align="center">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:620px;background:#FFFFFF;border-radius:12px;overflow:hidden;border:1px solid #DDE5EC;">
         <tr><td style="background:#0B3C5D;padding:22px 28px;">
-          <div style="font-size:20px;font-weight:bold;color:#FFFFFF;letter-spacing:.5px;">INTER CLEAN SERVICES</div>
+          <div style="font-size:20px;font-weight:bold;color:#FFFFFF;letter-spacing:.5px;">INTER-CLEAN SERVICES</div>
           <div style="font-size:13px;color:#8EE3E9;margin-top:4px;">${escapeHtml(site.tagline)}</div>
         </td></tr>
         <tr><td style="padding:28px;font-size:15px;line-height:1.6;">${bodyHtml}</td></tr>
@@ -110,10 +110,10 @@ export function enquiryAutoReply(d: EnquiryDetails) {
      <p style="margin:0 0 4px;">Here is a summary of what you sent us:</p>
      ${table(d)}
      <p style="margin:12px 0;">Need to add something? Simply reply to this e-mail, call us on <a href="tel:${site.phoneE164}" style="color:#0B6E76;">${escapeHtml(site.phoneDisplay)}</a> or message us on <a href="https://wa.me/${site.whatsappNumber}" style="color:#0B6E76;">WhatsApp</a>.</p>
-     <p style="margin:16px 0 0;">Kind regards,<br><strong>${escapeHtml(site.name)}</strong><br><a href="${escapeHtml(siteUrl())}" style="color:#0B6E76;">${escapeHtml(site.domain)}</a></p>
+     <p style="margin:16px 0 0;">Kind regards,<br><strong>${escapeHtml(site.legalName)}</strong><br><a href="${escapeHtml(siteUrl())}" style="color:#0B6E76;">${escapeHtml(site.domain)}</a></p>
      <p style="margin:20px 0 0;font-size:12px;color:#4A5B69;">You are receiving this e-mail because this address was entered in the quote form on ${escapeHtml(site.domain)}. If this was not you, please ignore this message.</p>`,
   );
-  const text = `Thank you, ${d.name}!\n\nWe have received your request for ${d.serviceName}.\nWe will contact you.\n\nSummary:\n${textTable(d)}\n\nNeed to add something? Reply to this e-mail, call ${site.phoneDisplay} or WhatsApp us.\n\n${site.name}\n${siteUrl()}`;
+  const text = `Thank you, ${d.name}!\n\nWe have received your request for ${d.serviceName}.\nWe will contact you.\n\nSummary:\n${textTable(d)}\n\nNeed to add something? Reply to this e-mail, call ${site.phoneDisplay} or WhatsApp us.\n\n${site.legalName}\n${siteUrl()}`;
   return { subject: `We received your request - ${site.name}`, html, text };
 }
 
