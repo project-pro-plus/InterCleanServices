@@ -2,8 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useActionState, useEffect, useRef, useState } from "react";
-import { savePostAction } from "@/app/icsadm/actions";
+import { useActionState, useEffect, useRef, useState, useTransition } from "react";
+import { savePostAction, uploadBlogImageAction } from "@/app/icsadm/actions";
+import { MAX_UPLOAD_BYTES, isUploadedImage } from "@/shared/images";
 import type { FormState, PostField } from "@/shared/validation/admin";
 import { slugify } from "@/shared/slug";
 import { Icon } from "@/components/ui/Icon";
@@ -47,6 +48,34 @@ export function PostEditor({ base, post, categories, images, saved }: Props) {
   const [publishedAt, setPublishedAt] = useState(post.publishedAt);
   const [category, setCategory] = useState(post.category);
   const errors = state.fieldErrors ?? {};
+
+  // Uploads go to R2 straight away; the post only changes when it is saved.
+  const [uploaded, setUploaded] = useState(isUploadedImage(post.featuredImage) ? [post.featuredImage] : []);
+  const [uploadError, setUploadError] = useState("");
+  const [uploading, startUpload] = useTransition();
+  const upload = (file: File) => {
+    setUploadError("");
+    if (file.size > MAX_UPLOAD_BYTES) {
+      setUploadError("The image must be 4 MB or smaller.");
+      return;
+    }
+    const data = new FormData();
+    data.set("file", file);
+    startUpload(async () => {
+      try {
+        const result = await uploadBlogImageAction(data);
+        if (!result.ok) {
+          setUploadError(result.error);
+          return;
+        }
+        setUploaded((list) => [result.url, ...list]);
+        setImage(result.url);
+      } catch {
+        setUploadError("Upload failed. Please try again.");
+      }
+    });
+  };
+  const choices = [...uploaded.map((src) => ({ src, label: "Uploaded image" })), ...images];
 
   // The settings card scrolls away with the page; once its Save button has gone
   // off the top of the screen, a copy of the button sticks to the top instead.
@@ -172,7 +201,7 @@ export function PostEditor({ base, post, categories, images, saved }: Props) {
         <div className="sticky top-4 z-30 h-0">
           {showStickySave && (
             <div className="card flex items-center gap-3 p-3 shadow-lift">
-              <button type="submit" className="btn-primary flex-1" disabled={pending}>
+              <button type="submit" className="btn-primary flex-1" disabled={pending || uploading}>
                 {saveLabel}
               </button>
             </div>
@@ -205,7 +234,7 @@ export function PostEditor({ base, post, categories, images, saved }: Props) {
               {err("category")}
             </div>
             <div ref={saveRef} className="flex flex-col gap-3">
-              <button type="submit" className="btn-primary w-full" disabled={pending}>
+              <button type="submit" className="btn-primary w-full" disabled={pending || uploading}>
                 {saveLabel}
               </button>
               {post.id ? (
@@ -224,11 +253,32 @@ export function PostEditor({ base, post, categories, images, saved }: Props) {
           <fieldset className="card p-6">
             <legend className="sr-only">Featured image</legend>
             <p className="field-label" aria-hidden="true">Featured image</p>
-            <p className="mb-3 text-xs text-muted">
-              Images come from <code>public/images/blog</code>. To add one, place it in that folder and redeploy.
+            <label htmlFor="pe-upload" className="mb-1 block text-sm font-semibold text-navy">
+              Upload a new image
+            </label>
+            {/* No `name`, so the file is never sent again when the post is saved. */}
+            <input
+              id="pe-upload"
+              type="file"
+              accept="image/jpeg,image/png,image/webp,image/avif"
+              disabled={uploading}
+              onChange={(e) => {
+                const file = e.target.files?.[0];
+                e.target.value = "";
+                if (file) upload(file);
+              }}
+              className="block w-full text-sm"
+            />
+            <p className="mt-1 mb-3 text-xs text-muted" role="status">
+              {uploading ? "Uploading..." : "JPG, PNG, WebP or AVIF, up to 4 MB. Cropped to 16:9."}
             </p>
+            {uploadError && (
+              <p role="alert" className="field-error mb-3">
+                {uploadError}
+              </p>
+            )}
             <div className="grid max-h-[420px] grid-cols-2 gap-3 overflow-y-auto pr-1">
-              {images.map((img) => (
+              {choices.map((img) => (
                 <label key={img.src} className={`cursor-pointer overflow-hidden rounded-xl border-2 ${image === img.src ? "border-navy ring-2 ring-aqua" : "border-line"}`}>
                   <input type="radio" name="featuredImage" value={img.src} checked={image === img.src} onChange={() => setImage(img.src)} className="sr-only" />
                   <span className="relative block aspect-[16/9] bg-light">

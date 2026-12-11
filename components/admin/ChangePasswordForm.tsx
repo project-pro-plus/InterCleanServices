@@ -4,6 +4,7 @@ import { useActionState } from "react";
 import { changePasswordAction } from "@/app/icsadm/actions";
 import type { FormState } from "@/shared/validation/admin";
 import { Icon } from "@/components/ui/Icon";
+import { PasswordInput } from "./PasswordInput";
 
 type F = "currentPassword" | "newPassword" | "confirmPassword";
 const idle: FormState<F> = { status: "idle", message: "" };
@@ -16,10 +17,9 @@ export function ChangePasswordForm({ mustChange }: { mustChange: boolean }) {
       <label htmlFor={`cp-${name}`} className="field-label">
         {label}
       </label>
-      <input
+      <PasswordInput
         id={`cp-${name}`}
         name={name}
-        type="password"
         autoComplete={autoComplete}
         required
         maxLength={128}

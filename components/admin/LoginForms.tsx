@@ -4,6 +4,7 @@ import { useActionState } from "react";
 import { forgotPasswordAction, loginAction } from "@/app/icsadm/actions";
 import type { FormState } from "@/shared/validation/admin";
 import { Icon } from "@/components/ui/Icon";
+import { PasswordInput } from "./PasswordInput";
 
 const idle: FormState = { status: "idle", message: "" };
 
@@ -26,7 +27,7 @@ export function LoginForm() {
         <label htmlFor="password" className="field-label">
           Password
         </label>
-        <input id="password" name="password" type="password" autoComplete="current-password" required maxLength={200} className="field" />
+        <PasswordInput id="password" name="password" autoComplete="current-password" required maxLength={200} className="field" />
       </div>
       <button type="submit" className="btn-navy w-full" disabled={pending}>
         <Icon name="lock" /> {pending ? "Signing in..." : "Sign in"}

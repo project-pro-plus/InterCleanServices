@@ -2,7 +2,10 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import sharp from "sharp";
 import { authEnv } from "@/lib/env";
+import { uploadBlogImage } from "@/lib/r2";
+import { MAX_UPLOAD_BYTES } from "@/shared/images";
 import { connectDB, op } from "@/lib/db";
 import { adminBase } from "@/lib/auth/admin-path";
 import { endSession, getAdminAccount, requireAdmin, startSession } from "@/lib/auth/session";
@@ -200,6 +203,38 @@ export async function changePasswordAction(_prev: FormState<PwField>, formData: 
     return { status: "error", message: "Could not change the password. Please try again." };
   }
   redirect(`${base}/login?changed=1`);
+}
+
+/* ------------------------------------------------------------ Blog images */
+
+export type UploadResult = { ok: true; url: string } | { ok: false; error: string };
+
+/** Checks the picture, converts it to a 1200 x 675 WebP and stores it in R2. */
+export async function uploadBlogImageAction(formData: FormData): Promise<UploadResult> {
+  await requireAdmin();
+  if (!(await isSameOrigin())) return { ok: false, error: "Request blocked. Please reload the page and try again." };
+
+  const file = formData.get("file");
+  if (!(file instanceof File) || file.size === 0) return { ok: false, error: "Please choose an image." };
+  if (file.size > MAX_UPLOAD_BYTES) return { ok: false, error: "The image must be 4 MB or smaller." };
+
+  let webp: Buffer;
+  try {
+    // Re-encoding rejects anything that is not a real image and strips camera/GPS data.
+    const image = sharp(Buffer.from(await file.arrayBuffer()), { limitInputPixels: 50_000_000 });
+    const { format } = await image.metadata();
+    if (!["jpeg", "png", "webp", "heif", "avif"].includes(format ?? "")) throw new Error("unsupported format");
+    webp = await image.rotate().resize(1200, 675, { fit: "cover" }).webp({ quality: 80 }).toBuffer();
+  } catch {
+    return { ok: false, error: "This file could not be read. Please use a JPG, PNG, WebP or AVIF image." };
+  }
+
+  try {
+    return { ok: true, url: await uploadBlogImage(webp) };
+  } catch (err) {
+    console.error("[admin] image upload error:", err instanceof Error ? err.message : "unknown error");
+    return { ok: false, error: "Upload failed. Please check the R2 settings and try again." };
+  }
 }
 
 /* ------------------------------------------------------------- Blog posts */

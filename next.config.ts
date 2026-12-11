@@ -45,6 +45,10 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
     qualities: [60, 75, 85],
   },
+  experimental: {
+    // Room for a 4 MB image upload from the admin (the default is 1 MB).
+    serverActions: { bodySizeLimit: "4.5mb" },
+  },
   // Old service pages (before the site focused on corporate carpet, sofa,
   // curtain and blind cleaning) redirect to their nearest replacement.
   async redirects() {

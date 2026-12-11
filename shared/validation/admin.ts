@@ -2,6 +2,7 @@ import { z } from "zod";
 import { blogCategories } from "@/content/blog";
 import { blogImagePaths } from "@/content/blog-images.generated";
 import { SLUG_RE } from "@/shared/slug";
+import { isUploadedImage } from "@/shared/images";
 
 // No eval/new Function in the browser: keeps Zod compatible with our Content Security Policy.
 z.config({ jitless: true });
@@ -39,7 +40,10 @@ export const postSchema = z.object({
   publishedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/, "Please choose a valid publish date and time."),
   seoTitle: line(70, "SEO title").optional().or(z.literal("")),
   seoDescription: line(170, "SEO description").optional().or(z.literal("")),
-  featuredImage: z.string().refine((v) => blogImagePaths.includes(v), { message: "Please choose a featured image from the list." }),
+  featuredImage: z
+    .string()
+    .max(200)
+    .refine((v) => blogImagePaths.includes(v) || isUploadedImage(v), { message: "Please choose or upload a featured image." }),
 });
 
 export type PostInput = z.infer<typeof postSchema>;

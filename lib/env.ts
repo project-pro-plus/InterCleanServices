@@ -31,6 +31,13 @@ const mailSchema = z.object({
   MAIL_TO: z.email(),
 });
 
+const r2Schema = z.object({
+  R2_ACCOUNT_ID: z.string().regex(/^[a-f0-9]{32}$/i, "must be the 32-character Cloudflare account ID"),
+  R2_ACCESS_KEY_ID: z.string().min(1),
+  R2_SECRET_ACCESS_KEY: z.string().min(1),
+  R2_BUCKET: z.string().regex(/^[a-z0-9][a-z0-9-]{1,61}[a-z0-9]$/, "must be the bucket name"),
+});
+
 function parse<T extends z.ZodTypeAny>(schema: T, group: string): z.infer<T> {
   const result = schema.safeParse(process.env);
   if (!result.success) {
@@ -46,6 +53,10 @@ export function dbEnv() {
 
 export function authEnv() {
   return parse(authSchema, "admin/auth");
+}
+
+export function r2Env() {
+  return parse(r2Schema, "image storage (R2)");
 }
 
 export function mailEnv() {

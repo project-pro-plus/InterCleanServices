@@ -172,6 +172,10 @@ exist, values in `.env.local` win. `.env.example` contains placeholders only.
 | `SMTP_APP_PASSWORD` | 16 characters | Google app password |
 | `MAIL_TO` | `sales@interclean.lk` | Where enquiries are delivered |
 | `SITE_URL` | `https://interclean.lk` | Canonical links, sitemap, Open Graph |
+| `R2_ACCOUNT_ID` | 32-character Cloudflare account ID | Blog image upload |
+| `R2_ACCESS_KEY_ID` | from the R2 API token | Blog image upload |
+| `R2_SECRET_ACCESS_KEY` | from the R2 API token | Blog image upload |
+| `R2_BUCKET` | `interclean-blog` | Bucket name (keep it private) |
 
 Generate a strong `SESSION_SECRET`:
 
@@ -239,10 +243,20 @@ already changed in the admin).
 - Content is cleaned on the server (only safe tags such as headings, lists, links and quotes are kept).
 
 ### Featured images
-There is no upload (by design). The picker shows every image in `public/images/blog`.
-To add one: put a `.webp` (recommended 1200 x 675) in that folder, commit and redeploy. The list
-is generated automatically at build time (`scripts/generate-blog-image-list.mjs`).
-`default.webp` is the default.
+**Upload** in the post editor accepts JPG, PNG, WebP or AVIF up to 4 MB. The server converts it to a
+1200 x 675 WebP and stores it in Cloudflare R2. Replacing an image or deleting a post does not delete
+the file from R2.
+
+The picker also shows every image in `public/images/blog` (listed at build time by
+`scripts/generate-blog-image-list.mjs`).
+
+**Set up R2 (once):**
+1. Cloudflare dashboard > **R2** > *Create bucket* (e.g. `interclean-blog`).
+2. Leave public access **off**. The site reads images from the bucket itself and serves them at
+   `/media/blog/...`, so no public URL, custom domain or CORS rule is needed.
+3. R2 > **Manage API tokens** > *Create API token* with **Object Read & Write** for that bucket only.
+   Copy the access key ID and secret.
+4. Add the four `R2_` variables (section 6) to `.env` and to Netlify, then restart or redeploy.
 
 ---
 
@@ -309,9 +323,8 @@ Replace them with real photos using the **same file names** - no code changes ne
 source and licence of every new image in `IMAGE-LICENCES.md`.
 For the gallery, both images in a pair should have the same size and framing (e.g. 1200 x 900).
 
-**Later move to Cloudflare R2 / a CDN.** All image paths go through one helper,
-`shared/images.ts` (`imageUrl()`). Change it to prefix your CDN address and add the host to
-`images.remotePatterns` in `next.config.ts`; no page needs to change.
+**Cloudflare R2.** Only blog images uploaded from the admin are stored in R2 (see
+[section 7](#7-the-blog-admin)). All other images stay in `public/`.
 
 To regenerate the placeholder art: `npm run images:placeholders`. It never overwrites an image that
 already exists (so your real photos are safe); add `-- --force` to rebuild every placeholder.
