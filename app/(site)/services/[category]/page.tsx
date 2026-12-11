@@ -7,6 +7,7 @@ import { imageUrl } from "@/shared/images";
 import { absoluteUrl } from "@/shared/site-url";
 import { PageHero } from "@/components/ui/PageHero";
 import { CtaBand } from "@/components/ui/CtaBand";
+import { CriNote } from "@/components/ui/CriNote";
 import { Icon } from "@/components/ui/Icon";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ServiceDetails } from "@/components/services/ServiceDetails";
@@ -87,6 +88,7 @@ export default async function CategoryPage({ params }: PageProps<"/services/[cat
           <div>
             <p className="eyebrow">Overview</p>
             <p className="text-xl leading-relaxed text-body">{category.intro}</p>
+            {category.slug === "carpet-cleaning" && <CriNote className="mt-6" />}
             <ul className="mt-6 space-y-2">
               {category.services.map((s) => (
                 <li key={s.slug}>

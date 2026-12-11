@@ -16,6 +16,7 @@ import { site } from "@/content/site";
 import { imageUrl } from "@/shared/images";
 import { PageHero } from "@/components/ui/PageHero";
 import { CtaBand } from "@/components/ui/CtaBand";
+import { CriNote } from "@/components/ui/CriNote";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Icon } from "@/components/ui/Icon";
 import { positioning } from "@/content/chemicals";
@@ -157,6 +158,7 @@ export default function AboutPage() {
               ))}
             </ul>
           </div>
+          <CriNote className="lg:col-span-2" />
         </div>
       </section>
 

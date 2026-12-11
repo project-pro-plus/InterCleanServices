@@ -41,3 +41,10 @@ export const certifiedChemicals = {
     },
   ],
 } as const;
+
+/**
+ * CRI statement supplied by the client. Shown on the home page, the carpet
+ * cleaning page and About Us (see components/ui/CriNote.tsx).
+ */
+export const criStatement =
+  "We use CRI-approved chemicals and follow the guidelines of the Carpet and Rug Institute (CRI) of the USA to preserve carpet quality and ensure safety.";
