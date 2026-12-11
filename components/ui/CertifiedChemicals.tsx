@@ -1,7 +1,6 @@
 import Image from "next/image";
-import { certifiedChemicals } from "@/content/chemicals";
+import { certifiedChemicals, criStatement } from "@/content/chemicals";
 import { imageUrl } from "@/shared/images";
-import { CriNote } from "./CriNote";
 import { Icon } from "./Icon";
 
 /** Navy band explaining why we only use internationally certified chemicals. */
@@ -34,7 +33,6 @@ export function CertifiedChemicals({ headingId = "chemicals-heading" }: { headin
           </h2>
           <p className="mt-4 text-lg leading-relaxed text-[#DCE7EF]">{certifiedChemicals.intro}</p>
         </div>
-        <CriNote className="mx-auto mb-8 max-w-3xl" />
         {/* Shrink-to-fit grid of equal (1fr) columns: every card is as wide as
             the longest card's content. Each card spans 2 half-columns so the
             leftover cards on the last row can start half a card in, centred
@@ -52,6 +50,8 @@ export function CertifiedChemicals({ headingId = "chemicals-heading" }: { headin
             </li>
           ))}
         </ul>
+        {/* Styled like the eyebrow above the heading, but in sentence case and larger. */}
+        <p className="mx-auto mt-8 max-w-6xl text-center text-xl leading-snug font-semibold text-aqua-300 sm:text-[1.75rem]">{criStatement}</p>
       </div>
     </section>
   );
