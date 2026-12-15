@@ -217,8 +217,8 @@ export function PostEditor({ base, post, categories, images, saved }: Props) {
             <div>
               <label htmlFor="pe-status" className="field-label">Status</label>
               <select id="pe-status" name="status" value={status} onChange={(e) => setStatus(e.target.value as EditorPost["status"])} className="field" {...aria("status")}>
-                <option value="draft">Draft (hidden)</option>
                 <option value="published">Published (visible)</option>
+                <option value="draft">Draft (hidden)</option>
               </select>
               {err("status")}
             </div>

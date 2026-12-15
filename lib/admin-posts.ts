@@ -52,7 +52,7 @@ export function emptyPost(): EditorPost {
     excerpt: "",
     content: "",
     category: blogCategories[0],
-    status: "draft",
+    status: "published",
     publishedAt: toColomboLocalInput(new Date()),
     seoTitle: "",
     seoDescription: "",

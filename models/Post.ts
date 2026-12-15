@@ -10,7 +10,7 @@ const PostSchema = new Schema(
     /** Sanitised HTML produced by the admin rich-text editor. */
     content: { type: String, default: "", maxlength: 200_000 },
     category: { type: String, required: true, trim: true, maxlength: 60 },
-    status: { type: String, enum: POST_STATUSES, default: "draft", required: true },
+    status: { type: String, enum: POST_STATUSES, default: "published", required: true },
     publishedAt: { type: Date, required: true, default: () => new Date() },
     seoTitle: { type: String, trim: true, maxlength: 70, default: "" },
     seoDescription: { type: String, trim: true, maxlength: 170, default: "" },
