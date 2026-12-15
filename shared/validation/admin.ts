@@ -3,6 +3,7 @@ import { blogCategories } from "@/content/blog";
 import { blogImagePaths } from "@/content/blog-images.generated";
 import { SLUG_RE } from "@/shared/slug";
 import { isUploadedImage } from "@/shared/images";
+import { EXCERPT_MAX_WORDS, countWords } from "@/shared/words";
 
 // No eval/new Function in the browser: keeps Zod compatible with our Content Security Policy.
 z.config({ jitless: true });
@@ -31,10 +32,11 @@ export const postSchema = z.object({
   excerpt: z
     .string()
     .trim()
-    .min(20, "Excerpt must be at least 20 characters.")
+    .min(1, "Please write a short excerpt.")
     .max(320, "Excerpt must be 320 characters or fewer.")
-    .regex(/^[^<>]*$/, "Excerpt cannot contain < or >."),
-  content: z.string().min(1, "Please write the post content.").max(200_000, "Content is too long."),
+    .regex(/^[^<>]*$/, "Excerpt cannot contain < or >.")
+    .refine((v) => countWords(v) <= EXCERPT_MAX_WORDS, `Excerpt must be ${EXCERPT_MAX_WORDS} words or fewer.`),
+  content: z.string().max(200_000, "Content is too long.").optional().default(""),
   category: z.enum(blogCategories, { error: "Please choose a category." }),
   status: z.enum(["draft", "published"], { error: "Please choose a status." }),
   publishedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/, "Please choose a valid publish date and time."),

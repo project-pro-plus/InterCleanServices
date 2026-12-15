@@ -8,7 +8,7 @@ const PostSchema = new Schema(
     slug: { type: String, required: true, trim: true, lowercase: true, maxlength: 120 },
     excerpt: { type: String, required: true, trim: true, maxlength: 320 },
     /** Sanitised HTML produced by the admin rich-text editor. */
-    content: { type: String, required: true, maxlength: 200_000 },
+    content: { type: String, default: "", maxlength: 200_000 },
     category: { type: String, required: true, trim: true, maxlength: 60 },
     status: { type: String, enum: POST_STATUSES, default: "draft", required: true },
     publishedAt: { type: Date, required: true, default: () => new Date() },

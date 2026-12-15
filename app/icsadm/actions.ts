@@ -267,10 +267,9 @@ export async function savePostAction(_prev: FormState<PostField>, formData: Form
   }
   const data = parsed.data;
 
-  const content = sanitizePostHtml(data.content);
-  if (htmlToText(content).length < 20) {
-    return { status: "error", message: "Please fix the highlighted fields.", fieldErrors: { content: "Please write at least a few sentences." } };
-  }
+  // Content is optional: an editor left empty (e.g. "<p></p>") is stored as "".
+  const sanitized = sanitizePostHtml(data.content ?? "");
+  const content = htmlToText(sanitized).trim() || /<img\b/i.test(sanitized) ? sanitized : "";
   const publishedAt = fromColomboLocalInput(data.publishedAt);
   if (!publishedAt) return { status: "error", message: "Please fix the highlighted fields.", fieldErrors: { publishedAt: "Please choose a valid date." } };
 

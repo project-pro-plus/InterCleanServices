@@ -7,6 +7,7 @@ import { savePostAction, uploadBlogImageAction } from "@/app/icsadm/actions";
 import { MAX_UPLOAD_BYTES, isUploadedImage } from "@/shared/images";
 import type { FormState, PostField } from "@/shared/validation/admin";
 import { slugify } from "@/shared/slug";
+import { EXCERPT_MAX_WORDS, countWords } from "@/shared/words";
 import { Icon } from "@/components/ui/Icon";
 import { RichTextEditor } from "./RichTextEditor";
 
@@ -160,13 +161,16 @@ export function PostEditor({ base, post, categories, images, saved }: Props) {
           </div>
           <div>
             <label htmlFor="pe-excerpt" className="field-label">
-              Excerpt <span className="font-normal text-muted">({excerpt.length}/320)</span>
+              Excerpt{" "}
+              <span className={`font-normal ${countWords(excerpt) > EXCERPT_MAX_WORDS ? "text-red-700" : "text-muted"}`}>
+                ({countWords(excerpt)}/{EXCERPT_MAX_WORDS} words)
+              </span>
             </label>
-            <textarea id="pe-excerpt" name="excerpt" rows={3} maxLength={320} required value={excerpt} onChange={(e) => setExcerpt(e.target.value)} className="field" {...aria("excerpt")} />
+            <textarea id="pe-excerpt" name="excerpt" rows={2} maxLength={320} required value={excerpt} onChange={(e) => setExcerpt(e.target.value)} className="field" {...aria("excerpt")} />
             {err("excerpt")}
           </div>
           <div>
-            <span className="field-label" id="pe-content-label">Content</span>
+            <span className="field-label" id="pe-content-label">Content <span className="font-normal text-muted">(optional)</span></span>
             <RichTextEditor name="content" initialHtml={post.content} invalid={Boolean(errors.content)} describedBy={errors.content ? "pe-content-error" : undefined} />
             {err("content")}
           </div>
