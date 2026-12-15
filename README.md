@@ -1,5 +1,5 @@
 # Inter-Clean Services - website and blog admin
-(Redeploy_edit)
+(Redeploy-edit)
 
 Website for **Inter-Clean Services (Pvt) Ltd.** (interclean.lk): *Excellence in Every Clean*
 
